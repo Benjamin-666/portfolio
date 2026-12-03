@@ -35,6 +35,42 @@
       "source": "IT-Connect",
       "domain": "it-connect.fr",
       "score": 8
+    },
+    {
+      "title": "USB2Shell (CVE-2026-98232) : une clé USB piégée suffit pour devenir root sur Linux",
+      "link": "https://www.it-connect.fr/usb2shell-cve-2026-98232-faille-noyau-linux-usb-root/",
+      "description": "USB2Shell (CVE-2026-98232) : une faille du noyau Linux 6.5+ permet à un périphérique USB piégé d'obtenir un accès root, même sur une machine verrouillée. Le post USB2Shell (CVE-2026-98232) : une clé USB piégée suffit pour devenir root sur Linux a été publié sur IT-Connect .",
+      "pubDate": "2026-12-02 12:26:47",
+      "source": "IT-Connect",
+      "domain": "it-connect.fr",
+      "score": 16
+    },
+    {
+      "title": "Sync-in 2.7 : l’envoi par blocs règle le problème des gros fichiers derrière un reverse proxy ou Cloudflare",
+      "link": "https://www.it-connect.fr/sync-in-2-7-envoi-par-blocs/",
+      "description": "Sync-in 2.7 découpe les gros fichiers en blocs pour passer sous la limite des reverse proxy et de Cloudflare, et corrige trois failles : voici l'essentiel. Le post Sync-in 2.7 : l’envoi par blocs règle le problème des gros fichiers derrière un reverse proxy ou Cloudflare a été publié sur IT-Connect .",
+      "pubDate": "2026-12-02 08:23:20",
+      "source": "IT-Connect",
+      "domain": "it-connect.fr",
+      "score": 16
+    },
+    {
+      "title": "NFS2ROOT (CVE-2026-99362) : cette faille du noyau Linux vieille de 12 ans offre un accès root à distance",
+      "link": "https://www.it-connect.fr/nfs2root-cve-2026-99362-faille-noyau-linux-root-distance/",
+      "description": "NFS2ROOT (CVE-2026-99362) : une faille dans le serveur NFS du noyau Linux permet de devenir root à distance, sans authentification. Voici ce qu'il faut savoir. Le post NFS2ROOT (CVE-2026-99362) : cette faille du noyau Linux vieille de 12 ans offre un accès root à distance a été publié sur IT-Connect .",
+      "pubDate": "2026-12-02 06:38:39",
+      "source": "IT-Connect",
+      "domain": "it-connect.fr",
+      "score": 19
+    },
+    {
+      "title": "AppControl 2.0 : j’ai testé la nouvelle version du remplaçant du Gestionnaire des tâches de Windows",
+      "link": "https://www.it-connect.fr/appcontrol-2-0-test-nouveautes/",
+      "description": "AppControl 2.0 est disponible : surveillance réseau gratuite, éditions Pro et Pro+, fonction Connect. Je vous présente les nouveautés dans cette vidéo. Le post AppControl 2.0 : j’ai testé la nouvelle version du remplaçant du Gestionnaire des tâches de Windows a été publié sur IT-Connect .",
+      "pubDate": "2026-12-01 18:29:03",
+      "source": "IT-Connect",
+      "domain": "it-connect.fr",
+      "score": 4
     }
   ]
 }

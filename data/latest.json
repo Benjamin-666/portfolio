@@ -1,19 +1,35 @@
 {
-  "updatedAt": "2026-12-01T16:37:23.579Z",
+  "updatedAt": "2026-12-03T05:12:12.420Z",
   "articles": [
     {
-      "title": "AWS Quick : Amazon s’attaque à Microsoft 365 et Google Workspace",
-      "link": "https://www.it-connect.fr/aws-quick-docs-sheets-slides-amazon/",
-      "description": "AWS Quick (ex-Amazon Quick) lance Quick Docs, Sheets et Slides, où des agents IA éditent vos fichiers, face à Microsoft 365 et Google Workspace. Le post AWS Quick : Amazon s’attaque à Microsoft 365 et Google Workspace a été publié sur IT-Connect .",
-      "pubDate": "2026-12-01 08:23:00",
+      "title": "USB2Shell (CVE-2026-98232) : une clé USB piégée suffit pour devenir root sur Linux",
+      "link": "https://www.it-connect.fr/usb2shell-cve-2026-98232-faille-noyau-linux-usb-root/",
+      "description": "USB2Shell (CVE-2026-98232) : une faille du noyau Linux 6.5+ permet à un périphérique USB piégé d'obtenir un accès root, même sur une machine verrouillée. Le post USB2Shell (CVE-2026-98232) : une clé USB piégée suffit pour devenir root sur Linux a été publié sur IT-Connect .",
+      "pubDate": "2026-12-02 12:26:47",
       "source": "IT-Connect",
       "domain": "it-connect.fr"
     },
     {
-      "title": "nvdriver : ce pilote NVIDIA open source pour Linux promet de lever les bridages logiciels",
-      "link": "https://www.it-connect.fr/nvdriver-pilote-nvidia-linux-rust-ia/",
-      "description": "nvdriver, un pilote noyau Linux open source pour GPU NVIDIA réécrit en Rust avec l'IA, et il promet de lever les bridages logiciels imposés par NVIDIA. Le post nvdriver : ce pilote NVIDIA open source pour Linux promet de lever les bridages logiciels a été publié sur IT-Connect .",
-      "pubDate": "2026-11-30 15:38:19",
+      "title": "Sync-in 2.7 : l’envoi par blocs règle le problème des gros fichiers derrière un reverse proxy ou Cloudflare",
+      "link": "https://www.it-connect.fr/sync-in-2-7-envoi-par-blocs/",
+      "description": "Sync-in 2.7 découpe les gros fichiers en blocs pour passer sous la limite des reverse proxy et de Cloudflare, et corrige trois failles : voici l'essentiel. Le post Sync-in 2.7 : l’envoi par blocs règle le problème des gros fichiers derrière un reverse proxy ou Cloudflare a été publié sur IT-Connect .",
+      "pubDate": "2026-12-02 08:23:20",
+      "source": "IT-Connect",
+      "domain": "it-connect.fr"
+    },
+    {
+      "title": "NFS2ROOT (CVE-2026-99362) : cette faille du noyau Linux vieille de 12 ans offre un accès root à distance",
+      "link": "https://www.it-connect.fr/nfs2root-cve-2026-99362-faille-noyau-linux-root-distance/",
+      "description": "NFS2ROOT (CVE-2026-99362) : une faille dans le serveur NFS du noyau Linux permet de devenir root à distance, sans authentification. Voici ce qu'il faut savoir. Le post NFS2ROOT (CVE-2026-99362) : cette faille du noyau Linux vieille de 12 ans offre un accès root à distance a été publié sur IT-Connect .",
+      "pubDate": "2026-12-02 06:38:39",
+      "source": "IT-Connect",
+      "domain": "it-connect.fr"
+    },
+    {
+      "title": "AppControl 2.0 : j’ai testé la nouvelle version du remplaçant du Gestionnaire des tâches de Windows",
+      "link": "https://www.it-connect.fr/appcontrol-2-0-test-nouveautes/",
+      "description": "AppControl 2.0 est disponible : surveillance réseau gratuite, éditions Pro et Pro+, fonction Connect. Je vous présente les nouveautés dans cette vidéo. Le post AppControl 2.0 : j’ai testé la nouvelle version du remplaçant du Gestionnaire des tâches de Windows a été publié sur IT-Connect .",
+      "pubDate": "2026-12-01 18:29:03",
       "source": "IT-Connect",
       "domain": "it-connect.fr"
     },
@@ -22,14 +38,6 @@
       "link": "https://www.lemondeinformatique.fr/infrastructure-cloud/spacex-autorise-a-deployer-jusqu-a-un-million-de-satellites-pour-des-datacenters-spatiaux",
       "description": "La Federal Communications Commission (FCC) a accordé, le 25 novembre 2026, une autorisation conditionnelle à SpaceX pour déployer jusqu'à un million de satellites destinés au traitement de données et aux applications d'intelligence artificielle. Baptisée Starmind, cette constellation de centres de données orbitaux fonctionnerait à l'énergie solaire et s'appuierait principalement sur des communications optiques. L'entreprise d'Elon Musk devra respecter plusieurs échéances de déploiement jusqu'en ",
       "pubDate": "2026-11-26 17:16:41",
-      "source": "Le Monde Informatique",
-      "domain": "lemondeinformatique.fr"
-    },
-    {
-      "title": "Dell défend la solidité de ses 132,3 milliards de dollars de commandes de serveurs IA",
-      "link": "https://www.lemondeinformatique.fr/infrastructure-cloud/dell-defend-la-solidite-de-ses-132-3-milliards-de-dollars-de-commandes-de-serveurs-ia",
-      "description": "Dell Technologies a terminé son troisième trimestre fiscal 2027 avec un carnet de commandes record de 132,3 milliards de dollars pour ses serveurs destinés à l'intelligence artificielle, contre 95 milliards au trimestre précédent. Le constructeur a enregistré 60,2 milliards de dollars de nouvelles commandes, tandis que le chiffre d'affaires de cette activité a atteint 22 milliards de dollars, en hausse de 291 % sur un an. Face aux interrogations sur le financement des infrastructures d'IA, Dell ",
-      "pubDate": "2026-11-26 08:00:00",
       "source": "Le Monde Informatique",
       "domain": "lemondeinformatique.fr"
     }
