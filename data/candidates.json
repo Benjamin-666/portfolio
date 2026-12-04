@@ -71,6 +71,33 @@
       "source": "IT-Connect",
       "domain": "it-connect.fr",
       "score": 4
+    },
+    {
+      "title": "Proxmox Datacenter Manager 1.2 : dossiers, actions groupées, consoles… Découvrez les nouveautés !",
+      "link": "https://www.it-connect.fr/proxmox-datacenter-manager-1-2-nouveautes/",
+      "description": "Disponible depuis le 2 décembre 2026, Proxmox Datacenter Manager (PDM) 1.2 range les serveurs distants en dossiers et délègue les accès par dossier. Le post Proxmox Datacenter Manager 1.2 : dossiers, actions groupées, consoles… Découvrez les nouveautés ! a été publié sur IT-Connect .",
+      "pubDate": "2026-12-04 05:54:21",
+      "source": "IT-Connect",
+      "domain": "it-connect.fr",
+      "score": 29
+    },
+    {
+      "title": "PhoneBox : transformer un vieux smartphone Android en dashboard tactile pour votre PC",
+      "link": "https://www.it-connect.fr/tuto-phonebox-transformer-un-appareil-android-en-dashboard-tactile-pc/",
+      "description": "Grâce à PhoneBox, créez votre alternative au Stream Deck ou au Xeneon Edge avec une tablette ou un smartphone Android piloté par Linux, Windows ou macOS. Le post PhoneBox : transformer un vieux smartphone Android en dashboard tactile pour votre PC a été publié sur IT-Connect .",
+      "pubDate": "2026-12-03 17:00:00",
+      "source": "IT-Connect",
+      "domain": "it-connect.fr",
+      "score": 3
+    },
+    {
+      "title": "Microsoft Store : de fausses applications 2FA et IA cachaient une porte dérobée",
+      "link": "https://www.it-connect.fr/microsoft-store-fausses-applications-2fa-porte-derobee/",
+      "description": "Velora Auth, Vespera Auth, 2FA Code Engine : ces applications 2FA du Microsoft Store cachaient une porte dérobée sous Windows. Voici ce qu'il faut savoir. Le post Microsoft Store : de fausses applications 2FA et IA cachaient une porte dérobée a été publié sur IT-Connect .",
+      "pubDate": "2026-12-03 05:32:00",
+      "source": "IT-Connect",
+      "domain": "it-connect.fr",
+      "score": 5
     }
   ]
 }
