@@ -1,43 +1,43 @@
 {
-  "updatedAt": "2026-12-04T06:03:28.819Z",
+  "updatedAt": "2026-12-05T14:28:47.661Z",
   "articles": [
     {
-      "title": "Proxmox Datacenter Manager 1.2 : dossiers, actions groupées, consoles… Découvrez les nouveautés !",
-      "link": "https://www.it-connect.fr/proxmox-datacenter-manager-1-2-nouveautes/",
-      "description": "Disponible depuis le 2 décembre 2026, Proxmox Datacenter Manager (PDM) 1.2 range les serveurs distants en dossiers et délègue les accès par dossier. Le post Proxmox Datacenter Manager 1.2 : dossiers, actions groupées, consoles… Découvrez les nouveautés ! a été publié sur IT-Connect .",
-      "pubDate": "2026-12-04 05:54:21",
+      "title": "Explorateur de fichiers lent sous Windows 11 : Microsoft met en cause des vérifications réseau et OneDrive",
+      "link": "https://www.it-connect.fr/windows-11-explorateur-fichiers-lent-explication-microsoft/",
+      "description": "Microsoft explique pourquoi l'Explorateur de fichiers de Windows 11 se fige et dit avoir éliminé environ 80 % des causes de blocage. Voici l'essentiel à savoir. Le post Explorateur de fichiers lent sous Windows 11 : Microsoft met en cause des vérifications réseau et OneDrive a été publié sur IT-Connect .",
+      "pubDate": "2026-12-05 07:00:00",
       "source": "IT-Connect",
       "domain": "it-connect.fr"
     },
     {
-      "title": "PhoneBox : transformer un vieux smartphone Android en dashboard tactile pour votre PC",
-      "link": "https://www.it-connect.fr/tuto-phonebox-transformer-un-appareil-android-en-dashboard-tactile-pc/",
-      "description": "Grâce à PhoneBox, créez votre alternative au Stream Deck ou au Xeneon Edge avec une tablette ou un smartphone Android piloté par Linux, Windows ou macOS. Le post PhoneBox : transformer un vieux smartphone Android en dashboard tactile pour votre PC a été publié sur IT-Connect .",
-      "pubDate": "2026-12-03 17:00:00",
+      "title": "Arke : l’alternative open source à l’Explorateur de Windows",
+      "link": "https://www.it-connect.fr/arke-alternative-explorateur-fichiers-windows/",
+      "description": "Arke, explorateur de fichiers gratuit et open source pour Windows 10 et 11, promet de ne jamais se figer. Voici les fonctionnalités qu'il propose. Le post Arke : l’alternative open source à l’Explorateur de Windows a été publié sur IT-Connect .",
+      "pubDate": "2026-12-04 15:00:00",
       "source": "IT-Connect",
       "domain": "it-connect.fr"
     },
     {
-      "title": "Microsoft Store : de fausses applications 2FA et IA cachaient une porte dérobée",
-      "link": "https://www.it-connect.fr/microsoft-store-fausses-applications-2fa-porte-derobee/",
-      "description": "Velora Auth, Vespera Auth, 2FA Code Engine : ces applications 2FA du Microsoft Store cachaient une porte dérobée sous Windows. Voici ce qu'il faut savoir. Le post Microsoft Store : de fausses applications 2FA et IA cachaient une porte dérobée a été publié sur IT-Connect .",
-      "pubDate": "2026-12-03 05:32:00",
+      "title": "Docker Desktop : l’hyperviseur maison Docker VMM passe en version finale sur Windows, Linux et Mac",
+      "link": "https://www.it-connect.fr/docker-vmm-hyperviseur-docker-desktop/",
+      "description": "Docker VMM, l'hyperviseur maison de Docker Desktop, passe en version finale avec la 4.101 sur Mac, Windows et Linux. Voici ce qu'il faut savoir. Le post Docker Desktop : l’hyperviseur maison Docker VMM passe en version finale sur Windows, Linux et Mac a été publié sur IT-Connect .",
+      "pubDate": "2026-12-04 12:34:07",
       "source": "IT-Connect",
       "domain": "it-connect.fr"
     },
     {
-      "title": "USB2Shell (CVE-2026-98232) : une clé USB piégée suffit pour devenir root sur Linux",
-      "link": "https://www.it-connect.fr/usb2shell-cve-2026-98232-faille-noyau-linux-usb-root/",
-      "description": "USB2Shell (CVE-2026-98232) : une faille du noyau Linux 6.5+ permet à un périphérique USB piégé d'obtenir un accès root, même sur une machine verrouillée. Le post USB2Shell (CVE-2026-98232) : une clé USB piégée suffit pour devenir root sur Linux a été publié sur IT-Connect .",
-      "pubDate": "2026-12-02 12:26:47",
+      "title": "CVE-2026-139281 : cette faille du noyau Linux vieille de 21 ans permet de contourner le pare-feu en IPv6",
+      "link": "https://www.it-connect.fr/cve-2026-139281-faille-noyau-linux-netfilter-ipv6/",
+      "description": "CVE-2026-139281 : une faille critique du noyau Linux, vieille de 21 ans, permet de contourner le pare-feu avec des paquets IPv6. Voici ce qu'il faut savoir. Le post CVE-2026-139281 : cette faille du noyau Linux vieille de 21 ans permet de contourner le pare-feu en IPv6 a été publié sur IT-Connect .",
+      "pubDate": "2026-12-04 10:31:45",
       "source": "IT-Connect",
       "domain": "it-connect.fr"
     },
     {
-      "title": "Sync-in 2.7 : l’envoi par blocs règle le problème des gros fichiers derrière un reverse proxy ou Cloudflare",
-      "link": "https://www.it-connect.fr/sync-in-2-7-envoi-par-blocs/",
-      "description": "Sync-in 2.7 découpe les gros fichiers en blocs pour passer sous la limite des reverse proxy et de Cloudflare, et corrige trois failles : voici l'essentiel. Le post Sync-in 2.7 : l’envoi par blocs règle le problème des gros fichiers derrière un reverse proxy ou Cloudflare a été publié sur IT-Connect .",
-      "pubDate": "2026-12-02 08:23:20",
+      "title": "PeerTube 9.0 : la plateforme vidéo open source peut désormais s’appuyer sur plusieurs serveurs",
+      "link": "https://www.it-connect.fr/peertube-9-0-multi-noeuds-nouveautes/",
+      "description": "PeerTube 9.0 est disponible : la plateforme vidéo libre de Framasoft peut désormais répartir une partie de sa charge sur plusieurs nœuds. Le post PeerTube 9.0 : la plateforme vidéo open source peut désormais s’appuyer sur plusieurs serveurs a été publié sur IT-Connect .",
+      "pubDate": "2026-12-04 06:29:00",
       "source": "IT-Connect",
       "domain": "it-connect.fr"
     }

@@ -98,6 +98,51 @@
       "source": "IT-Connect",
       "domain": "it-connect.fr",
       "score": 5
+    },
+    {
+      "title": "Explorateur de fichiers lent sous Windows 11 : Microsoft met en cause des vérifications réseau et OneDrive",
+      "link": "https://www.it-connect.fr/windows-11-explorateur-fichiers-lent-explication-microsoft/",
+      "description": "Microsoft explique pourquoi l'Explorateur de fichiers de Windows 11 se fige et dit avoir éliminé environ 80 % des causes de blocage. Voici l'essentiel à savoir. Le post Explorateur de fichiers lent sous Windows 11 : Microsoft met en cause des vérifications réseau et OneDrive a été publié sur IT-Connect .",
+      "pubDate": "2026-12-05 07:00:00",
+      "source": "IT-Connect",
+      "domain": "it-connect.fr",
+      "score": 8
+    },
+    {
+      "title": "Arke : l’alternative open source à l’Explorateur de Windows",
+      "link": "https://www.it-connect.fr/arke-alternative-explorateur-fichiers-windows/",
+      "description": "Arke, explorateur de fichiers gratuit et open source pour Windows 10 et 11, promet de ne jamais se figer. Voici les fonctionnalités qu'il propose. Le post Arke : l’alternative open source à l’Explorateur de Windows a été publié sur IT-Connect .",
+      "pubDate": "2026-12-04 15:00:00",
+      "source": "IT-Connect",
+      "domain": "it-connect.fr",
+      "score": 4
+    },
+    {
+      "title": "Docker Desktop : l’hyperviseur maison Docker VMM passe en version finale sur Windows, Linux et Mac",
+      "link": "https://www.it-connect.fr/docker-vmm-hyperviseur-docker-desktop/",
+      "description": "Docker VMM, l'hyperviseur maison de Docker Desktop, passe en version finale avec la 4.101 sur Mac, Windows et Linux. Voici ce qu'il faut savoir. Le post Docker Desktop : l’hyperviseur maison Docker VMM passe en version finale sur Windows, Linux et Mac a été publié sur IT-Connect .",
+      "pubDate": "2026-12-04 12:34:07",
+      "source": "IT-Connect",
+      "domain": "it-connect.fr",
+      "score": 24
+    },
+    {
+      "title": "CVE-2026-139281 : cette faille du noyau Linux vieille de 21 ans permet de contourner le pare-feu en IPv6",
+      "link": "https://www.it-connect.fr/cve-2026-139281-faille-noyau-linux-netfilter-ipv6/",
+      "description": "CVE-2026-139281 : une faille critique du noyau Linux, vieille de 21 ans, permet de contourner le pare-feu avec des paquets IPv6. Voici ce qu'il faut savoir. Le post CVE-2026-139281 : cette faille du noyau Linux vieille de 21 ans permet de contourner le pare-feu en IPv6 a été publié sur IT-Connect .",
+      "pubDate": "2026-12-04 10:31:45",
+      "source": "IT-Connect",
+      "domain": "it-connect.fr",
+      "score": 28
+    },
+    {
+      "title": "PeerTube 9.0 : la plateforme vidéo open source peut désormais s’appuyer sur plusieurs serveurs",
+      "link": "https://www.it-connect.fr/peertube-9-0-multi-noeuds-nouveautes/",
+      "description": "PeerTube 9.0 est disponible : la plateforme vidéo libre de Framasoft peut désormais répartir une partie de sa charge sur plusieurs nœuds. Le post PeerTube 9.0 : la plateforme vidéo open source peut désormais s’appuyer sur plusieurs serveurs a été publié sur IT-Connect .",
+      "pubDate": "2026-12-04 06:29:00",
+      "source": "IT-Connect",
+      "domain": "it-connect.fr",
+      "score": 4
     }
   ]
 }
