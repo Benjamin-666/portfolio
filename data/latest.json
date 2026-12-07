@@ -1,43 +1,35 @@
 {
-  "updatedAt": "2026-12-06T14:29:55.207Z",
+  "updatedAt": "2026-12-07T17:12:06.999Z",
   "articles": [
+    {
+      "title": "TeamViewer bloque les nouvelles connexions vers ses clients vulnérables, à cause d’une faille critique",
+      "link": "https://www.it-connect.fr/teamviewer-faille-cve-2026-125690/",
+      "description": "TeamViewer a corrigé une vulnérabilité critique (CVE-2026-125690) et filtré les connexions vers les clients vulnérables par précaution. Le post TeamViewer bloque les nouvelles connexions vers ses clients vulnérables, à cause d’une faille critique a été publié sur IT-Connect .",
+      "pubDate": "2026-12-07 15:49:26",
+      "source": "IT-Connect",
+      "domain": "it-connect.fr"
+    },
+    {
+      "title": "OutsideIn : la protection cachée de Windows 11 qui bloque même les admins a déjà été contournée",
+      "link": "https://www.it-connect.fr/outsidein-windows-11-protection-processus/",
+      "description": "OutsideIn, une protection non documentée de Windows 11, empêche même les administrateurs de lire la mémoire d'un processus. Un chercheur l'a déjà contournée. Le post OutsideIn : la protection cachée de Windows 11 qui bloque même les admins a déjà été contournée a été publié sur IT-Connect .",
+      "pubDate": "2026-12-07 12:36:00",
+      "source": "IT-Connect",
+      "domain": "it-connect.fr"
+    },
+    {
+      "title": "Fortnite débarque sur Linux grâce à une version d’Easy Anti-Cheat sans pilote noyau",
+      "link": "https://www.it-connect.fr/fortnite-linux-easy-anti-cheat-v2/",
+      "description": "Fortnite est jouable sous Linux en bêta grâce à Easy Anti-Cheat v2 : Secure Boot, TPM 2.0 et eBPF exigés, mais pas de compatibilité Steam Deck. Le post Fortnite débarque sur Linux grâce à une version d’Easy Anti-Cheat sans pilote noyau a été publié sur IT-Connect .",
+      "pubDate": "2026-12-07 09:01:11",
+      "source": "IT-Connect",
+      "domain": "it-connect.fr"
+    },
     {
       "title": "Explorateur de fichiers lent sous Windows 11 : Microsoft met en cause des vérifications réseau et OneDrive",
       "link": "https://www.it-connect.fr/windows-11-explorateur-fichiers-lent-explication-microsoft/",
       "description": "Microsoft explique pourquoi l'Explorateur de fichiers de Windows 11 se fige et dit avoir éliminé environ 80 % des causes de blocage. Voici l'essentiel à savoir. Le post Explorateur de fichiers lent sous Windows 11 : Microsoft met en cause des vérifications réseau et OneDrive a été publié sur IT-Connect .",
       "pubDate": "2026-12-05 07:00:00",
-      "source": "IT-Connect",
-      "domain": "it-connect.fr"
-    },
-    {
-      "title": "Arke : l’alternative open source à l’Explorateur de Windows",
-      "link": "https://www.it-connect.fr/arke-alternative-explorateur-fichiers-windows/",
-      "description": "Arke, explorateur de fichiers gratuit et open source pour Windows 10 et 11, promet de ne jamais se figer. Voici les fonctionnalités qu'il propose. Le post Arke : l’alternative open source à l’Explorateur de Windows a été publié sur IT-Connect .",
-      "pubDate": "2026-12-04 15:00:00",
-      "source": "IT-Connect",
-      "domain": "it-connect.fr"
-    },
-    {
-      "title": "Docker Desktop : l’hyperviseur maison Docker VMM passe en version finale sur Windows, Linux et Mac",
-      "link": "https://www.it-connect.fr/docker-vmm-hyperviseur-docker-desktop/",
-      "description": "Docker VMM, l'hyperviseur maison de Docker Desktop, passe en version finale avec la 4.101 sur Mac, Windows et Linux. Voici ce qu'il faut savoir. Le post Docker Desktop : l’hyperviseur maison Docker VMM passe en version finale sur Windows, Linux et Mac a été publié sur IT-Connect .",
-      "pubDate": "2026-12-04 12:34:07",
-      "source": "IT-Connect",
-      "domain": "it-connect.fr"
-    },
-    {
-      "title": "CVE-2026-139281 : cette faille du noyau Linux vieille de 21 ans permet de contourner le pare-feu en IPv6",
-      "link": "https://www.it-connect.fr/cve-2026-139281-faille-noyau-linux-netfilter-ipv6/",
-      "description": "CVE-2026-139281 : une faille critique du noyau Linux, vieille de 21 ans, permet de contourner le pare-feu avec des paquets IPv6. Voici ce qu'il faut savoir. Le post CVE-2026-139281 : cette faille du noyau Linux vieille de 21 ans permet de contourner le pare-feu en IPv6 a été publié sur IT-Connect .",
-      "pubDate": "2026-12-04 10:31:45",
-      "source": "IT-Connect",
-      "domain": "it-connect.fr"
-    },
-    {
-      "title": "PeerTube 9.0 : la plateforme vidéo open source peut désormais s’appuyer sur plusieurs serveurs",
-      "link": "https://www.it-connect.fr/peertube-9-0-multi-noeuds-nouveautes/",
-      "description": "PeerTube 9.0 est disponible : la plateforme vidéo libre de Framasoft peut désormais répartir une partie de sa charge sur plusieurs nœuds. Le post PeerTube 9.0 : la plateforme vidéo open source peut désormais s’appuyer sur plusieurs serveurs a été publié sur IT-Connect .",
-      "pubDate": "2026-12-04 06:29:00",
       "source": "IT-Connect",
       "domain": "it-connect.fr"
     }

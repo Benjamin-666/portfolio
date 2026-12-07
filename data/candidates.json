@@ -143,6 +143,33 @@
       "source": "IT-Connect",
       "domain": "it-connect.fr",
       "score": 4
+    },
+    {
+      "title": "TeamViewer bloque les nouvelles connexions vers ses clients vulnérables, à cause d’une faille critique",
+      "link": "https://www.it-connect.fr/teamviewer-faille-cve-2026-125690/",
+      "description": "TeamViewer a corrigé une vulnérabilité critique (CVE-2026-125690) et filtré les connexions vers les clients vulnérables par précaution. Le post TeamViewer bloque les nouvelles connexions vers ses clients vulnérables, à cause d’une faille critique a été publié sur IT-Connect .",
+      "pubDate": "2026-12-07 15:49:26",
+      "source": "IT-Connect",
+      "domain": "it-connect.fr",
+      "score": 4
+    },
+    {
+      "title": "OutsideIn : la protection cachée de Windows 11 qui bloque même les admins a déjà été contournée",
+      "link": "https://www.it-connect.fr/outsidein-windows-11-protection-processus/",
+      "description": "OutsideIn, une protection non documentée de Windows 11, empêche même les administrateurs de lire la mémoire d'un processus. Un chercheur l'a déjà contournée. Le post OutsideIn : la protection cachée de Windows 11 qui bloque même les admins a déjà été contournée a été publié sur IT-Connect .",
+      "pubDate": "2026-12-07 12:36:00",
+      "source": "IT-Connect",
+      "domain": "it-connect.fr",
+      "score": 4
+    },
+    {
+      "title": "Fortnite débarque sur Linux grâce à une version d’Easy Anti-Cheat sans pilote noyau",
+      "link": "https://www.it-connect.fr/fortnite-linux-easy-anti-cheat-v2/",
+      "description": "Fortnite est jouable sous Linux en bêta grâce à Easy Anti-Cheat v2 : Secure Boot, TPM 2.0 et eBPF exigés, mais pas de compatibilité Steam Deck. Le post Fortnite débarque sur Linux grâce à une version d’Easy Anti-Cheat sans pilote noyau a été publié sur IT-Connect .",
+      "pubDate": "2026-12-07 09:01:11",
+      "source": "IT-Connect",
+      "domain": "it-connect.fr",
+      "score": 8
     }
   ]
 }
