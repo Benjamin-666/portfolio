@@ -2,19 +2,7 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="a1aeffac-1b63-41fa-9bb4-195734948202" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Portfolio-IA2.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/S30.html" beforeDir="false" afterPath="$PROJECT_DIR$/S30.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a-propos.html" beforeDir="false" afterPath="$PROJECT_DIR$/a-propos.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cbs1.html" beforeDir="false" afterPath="$PROJECT_DIR$/cbs1.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/contact.html" beforeDir="false" afterPath="$PROJECT_DIR$/contact.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cv.html" beforeDir="false" afterPath="$PROJECT_DIR$/cv.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/epreuve_oral.html" beforeDir="false" afterPath="$PROJECT_DIR$/epreuve_oral.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mentions-legales.html" beforeDir="false" afterPath="$PROJECT_DIR$/mentions-legales.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/projet.html" beforeDir="false" afterPath="$PROJECT_DIR$/projet.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage.html" beforeDir="false" afterPath="$PROJECT_DIR$/stage.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/veille_technologique.html" beforeDir="false" afterPath="$PROJECT_DIR$/veille_technologique.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Portfolio-IA.css" beforeDir="false" afterPath="$PROJECT_DIR$/Portfolio-IA.css" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
