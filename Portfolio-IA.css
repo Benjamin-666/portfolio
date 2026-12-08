@@ -299,6 +299,7 @@ h2.titre {
     border-radius: var(--arrondi);
 
     background: var(--bleu-clair);
+    background: linear-gradient(110deg, #E5EDF4 0%, #F5E9E7 100%);
     color: var(--bleu-fonce);
 
     font-size: clamp(1.5rem, 3vw, 2.2rem);
@@ -339,6 +340,7 @@ h5 {
     margin-left: 90px;
     margin-right: 0;
 }
+
 
 /* ==================================================
    6. FIL D'ARIANE ET BOUTON ACCUEIL
@@ -610,6 +612,7 @@ a.btn-stage:visited {
     border-color: var(--bleu-fonce);
     color: white;
 }
+
 .btn-CV:hover,
 .btn-pied_page:hover {
     text-decoration: none;
@@ -664,7 +667,6 @@ a.btn-stage:visited {
 #cv li {
     margin-bottom: 7px;
 }
-
 
 .btn-CV-1 {
     display: flex;
@@ -866,6 +868,7 @@ a.btn-stage:visited {
 
 .partie.active > h2 {
     background: var(--bleu-fonce);
+    background: linear-gradient(110deg, #405F7B 0%, #6689A8 100%);
     color: white;
 }
 
@@ -943,6 +946,7 @@ a.btn-stage:visited {
     padding: 12px;
 
     background: var(--jaune-clair);
+    background: linear-gradient(110deg, #F8F3E5 0%, #F7EEE5 100%);
     color: var(--texte);
     font-size: 1.1rem;
     text-align: center;
