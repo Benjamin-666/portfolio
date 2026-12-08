@@ -1,4 +1,37 @@
 {
-  "updatedAt": null,
-  "articles": []
+  "updatedAt": "2026-12-08T16:51:18.900Z",
+  "articles": [
+    {
+      "title": "Black Friday prolongé chez GoDeal24 : dernière semaine pour Office 2024 Pro Plus à 21.27€ et Windows 11 Pro à 12.25€",
+      "link": "https://www.it-connect.fr/bon-plan-godeal24-licences-microsoft-logiciels-os/",
+      "description": "GoDeal24 lance une nouvelle vente flash sur les licences Microsoft : Office 2021, Windows 11, Windows 10 LTSC, Windows Server 2025, et d'autres logiciels. Le post Black Friday prolongé chez GoDeal24 : dernière semaine pour Office 2024 Pro Plus à 21.27€ et Windows 11 Pro à 12.25€ a été publié sur IT-Connect .",
+      "pubDate": "2026-12-08 09:19:38",
+      "source": "IT-Connect",
+      "domain": "it-connect.fr"
+    },
+    {
+      "title": "Installer Nextcloud avec Docker : le guide pas à pas pour auto-héberger son Cloud",
+      "link": "https://www.it-connect.fr/tuto-installer-nextcloud-docker/",
+      "description": "Ce tutoriel explique comment effectuer l'installation de Nextcloud avec Docker et Docker Compose pour auto-héberger cette solution collaborative open source. Le post Installer Nextcloud avec Docker : le guide pas à pas pour auto-héberger son Cloud a été publié sur IT-Connect .",
+      "pubDate": "2026-12-08 08:00:00",
+      "source": "IT-Connect",
+      "domain": "it-connect.fr"
+    },
+    {
+      "title": "Microsoft Ignite 2026 : les agents IA débarquent sur les postes de travail Windows",
+      "link": "https://www.it-connect.fr/microsoft-ignite-2026-agents-ia-windows/",
+      "description": "À Ignite 2026, Microsoft a détaillé comment isoler, identifier et surveiller les agents IA locaux sur Windows avec MXC, Agent 365, Intune et Defender. Le post Microsoft Ignite 2026 : les agents IA débarquent sur les postes de travail Windows a été publié sur IT-Connect .",
+      "pubDate": "2026-12-08 06:00:00",
+      "source": "IT-Connect",
+      "domain": "it-connect.fr"
+    },
+    {
+      "title": "Jonction au domaine hors ligne avec djoin : intégrer un PC Windows 11 à l’Active Directory",
+      "link": "https://www.it-connect.fr/djoin-jonction-domaine-active-directory-hors-ligne-windows/",
+      "description": "Utilisez djoin.exe pour joindre un PC Windows 11 à un domaine Active Directory hors ligne, sans exposer de compte de jonction. Guide pas à pas et sécurité. Le post Jonction au domaine hors ligne avec djoin : intégrer un PC Windows 11 à l’Active Directory a été publié sur IT-Connect .",
+      "pubDate": "2026-12-07 17:00:00",
+      "source": "IT-Connect",
+      "domain": "it-connect.fr"
+    }
+  ]
 }
