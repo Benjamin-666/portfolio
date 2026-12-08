@@ -333,6 +333,12 @@ h5 {
     font-size: 0.95rem;
 }
 
+/* Placement du titre Présentation */
+.titre-hors-champs {
+    text-align: left;
+    margin-left: 90px;
+    margin-right: 0;
+}
 
 /* ==================================================
    6. FIL D'ARIANE ET BOUTON ACCUEIL
@@ -583,6 +589,27 @@ main,
     box-shadow: var(--ombre);
 }
 
+/* Correction du contraste du lien En savoir plus */
+a.btn-cv-details:link,
+a.btn-cv-details:visited {
+    background: var(--bleu-fonce);
+    border-color: var(--bleu-fonce);
+    color: white;
+}
+
+a.btn-CV-1:link,
+a.btn-CV-1:visited {
+    background: var(--bleu-fonce);
+    border-color: var(--bleu-fonce);
+    color: white;
+}
+
+a.btn-stage:link,
+a.btn-stage:visited {
+    background: var(--bleu-fonce);
+    border-color: var(--bleu-fonce);
+    color: white;
+}
 .btn-CV:hover,
 .btn-pied_page:hover {
     text-decoration: none;
@@ -638,12 +665,14 @@ main,
     margin-bottom: 7px;
 }
 
+
 .btn-CV-1 {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
 
-    margin: 8px;
+    width: fit-content;
+    margin: 8px auto;
     padding: 10px 17px;
 
     border: 1px solid var(--bleu);
@@ -865,7 +894,7 @@ main,
     background: var(--orange-clair);
     color: var(--texte);
     font-size: 1.05rem;
-    text-align: left;
+    text-align: center;
 }
 
 .partie.active .titre-content {
@@ -916,6 +945,7 @@ main,
     background: var(--jaune-clair);
     color: var(--texte);
     font-size: 1.1rem;
+    text-align: center;
 }
 
 .semaine .content {
