@@ -1,7 +1,7 @@
 // scripts/update-veille.mjs
 // Exécuté quotidiennement par GitHub Actions.
 // Récupère les flux RSS via RSS2JSON, met à jour les actualités récentes,
-// collecte les articles du mois et archive automatiquement les 3 meilleurs
+// collecte les articles du mois et archive automatiquement les 5 meilleurs
 // articles des mois terminés (conservation : 12 mois).
 
 import { readFile, writeFile } from "node:fs/promises";
@@ -11,42 +11,156 @@ if (!API_KEY) {
   throw new Error("Le secret GitHub RSS2JSON_API_KEY est absent.");
 }
 
+
 const FEEDS = [
+  // Sources francophones et institutionnelles
   {
-    url: "https://www.lemondeinformatique.fr/flux-rss/thematique/reseaux/rss.xml",
-    label: "Le Monde Informatique"
+    url: "https://www.cert.ssi.gouv.fr/feed/",
+    label: "CERT-FR"
   },
   {
-    url: "https://www.it-connect.fr/feed/",
-    label: "IT-Connect"
+    url: "https://www.cert.ssi.gouv.fr/alerte/feed/",
+    label: "CERT-FR - Alertes"
+  },
+  {
+    url: "https://www.cisa.gov/cybersecurity-advisories/all.xml",
+    label: "CISA"
+  },
+  {
+    url: "https://www.cisa.gov/cybersecurity-advisories/ics-advisories.xml",
+    label: "CISA - Infrastructures industrielles"
+  },
+
+  // Enquêtes et actualités internationales
+  {
+    url: "https://krebsonsecurity.com/feed/",
+    label: "KrebsOnSecurity"
+  },
+  {
+    url: "https://www.bleepingcomputer.com/feed/",
+    label: "BleepingComputer"
+  },
+  {
+    url: "https://therecord.media/feed",
+    label: "The Record"
+  },
+  {
+    url: "https://www.securityweek.com/feed/",
+    label: "SecurityWeek"
+  },
+
+  // Recherche et renseignement sur les menaces
+  {
+    url: "https://unit42.paloaltonetworks.com/feed/",
+    label: "Unit 42 - Palo Alto Networks"
+  },
+  {
+    url: "https://cloudblog.withgoogle.com/topics/threat-intelligence/rss/",
+    label: "Google Threat Intelligence"
+  },
+  {
+    url: "https://blog.talosintelligence.com/rss/",
+    label: "Cisco Talos"
   }
-  // Tu peux ajouter ici d'autres flux RSS utiles à ta veille.
 ];
 
-const MAX_RECENT = 5;
-const MAX_ARCHIVE_PER_MONTH = 3;
+
+const MAX_RECENT = 8;
+const MAX_ARCHIVE_PER_MONTH = 5;
 const RETENTION_MONTHS = 12;
-const MIN_SCORE = 3;
+const MIN_SCORE = 8;
 const DATA_DIR = new URL("../data/", import.meta.url);
 
+
 const KEYWORDS = [
-  ["active directory", 5], ["windows server", 5], ["domain controller", 5],
-  ["contrôleur de domaine", 5], ["kerberos", 4], ["ldap", 3],
-  ["dns", 3], ["dhcp", 3], ["vpn", 3], ["wireguard", 3], ["ipsec", 3],
-  ["vlan", 3], ["routage", 3], ["routeur", 2], ["switch", 2],
-  ["commutateur", 2], ["architecture réseau", 4], ["réseau informatique", 3],
-  ["infrastructure réseau", 4], ["firewall", 3], ["pare-feu", 3],
-  ["reverse proxy", 4], ["nginx", 3], ["apache", 3], ["iis", 3],
-  ["serveur web", 4], ["linux", 2], ["debian", 2], ["ubuntu server", 3],
-  ["proxmox", 4], ["vmware", 4], ["hyper-v", 4], ["virtualisation", 4],
-  ["virtualization", 4], ["docker", 3], ["kubernetes", 3],
-  ["datacenter", 3], ["centre de données", 3], ["stockage", 1],
-  ["supervision", 2], ["zabbix", 3], ["prometheus", 3],
-  ["cybersécurité", 2], ["vulnérabilité", 2], ["cve-", 2],
-  ["ransomware", 2], ["zero trust", 4], ["authentification", 2],
-  ["haute disponibilité", 4], ["réplication", 3], ["sauvegarde", 2],
-  ["microsoft", 1], ["windows", 1], ["serveur", 1]
+  // Intrusions et compromissions confirmées
+  ["cyberattack", 6], ["cyber attack", 6],
+  ["cyber intrusion", 7], ["data breach", 6], ["security breach", 6],
+  ["network breach", 7], ["system compromise", 7],
+  ["compromised", 5], ["intrusion", 6], ["compromission", 7],
+  ["piratage", 5], ["attaque informatique", 6],
+  ["attaque cyber", 6], ["rançongiciel", 6], ["ransomware", 5],
+  ["extortion", 4], ["exfiltration", 5], ["data theft", 5],
+  ["stolen data", 4], ["unauthorized access", 6],
+  ["initial access", 5], ["lateral movement", 5],
+
+  // Infrastructures critiques
+  ["critical infrastructure", 9],
+  ["infrastructure critique", 10], ["infrastructures critiques", 10],
+  ["power grid", 9], ["electric grid", 9], ["electricity", 5],
+  ["électricité", 6], ["réseau électrique", 9],
+  ["water treatment", 9], ["water supply", 8],
+  ["traitement de l'eau", 9], ["distribution d'eau", 8],
+  ["hospital", 7], ["healthcare", 7], ["hôpital", 7],
+  ["système de santé", 7], ["health system", 7],
+  ["telecommunications", 7], ["telecom", 6],
+  ["transportation", 6], ["railway", 7], ["airport", 6],
+  ["pipeline", 8], ["oil and gas", 8], ["nuclear", 8],
+  ["industrial control system", 10],
+  ["scada", 9], ["operational technology", 9], ["ot network", 8],
+  ["manufacturing plant", 7], ["usine", 5], ["industrie", 4],
+
+  // Administrations et services publics
+  ["government", 7], ["government agency", 8],
+  ["ministry", 7], ["municipality", 6],
+  ["administration", 6], ["public sector", 7],
+  ["local government", 7], ["federal agency", 8],
+  ["collectivité", 6], ["ministère", 7],
+  ["service public", 7], ["agence gouvernementale", 8],
+
+  // Entreprises spécialisées en cybersécurité
+  ["cybersecurity company", 6], ["security vendor", 6],
+  ["security provider", 5], ["managed security", 5],
+  ["security firm", 5], ["éditeur de sécurité", 6],
+  ["entreprise de cybersécurité", 6],
+
+  // Grandes plateformes et fournisseurs cloud
+  ["cloud provider", 5], ["cloud infrastructure", 5],
+  ["cloud service", 4], ["hyperscaler", 5],
+  ["microsoft", 3], ["google", 3],
+  ["amazon web services", 3], ["apple", 3],
+  ["social platform", 4], ["online platform", 3],
+  ["plateforme numérique", 4], ["fournisseur cloud", 5],
+
+  // Erreurs humaines et failles inattendues
+  ["human error", 7], ["social engineering", 7],
+  ["phishing", 5], ["help desk", 7], ["helpdesk", 7],
+  ["identity verification", 7], ["credential theft", 7],
+  ["stolen credentials", 7], ["exposed credentials", 7],
+  ["misconfiguration", 8], ["misconfigured", 7],
+  ["configuration error", 7], ["mauvaise configuration", 8],
+  ["erreur humaine", 7], ["identifiants exposés", 7],
+  ["compte oublié", 6], ["forgotten account", 6],
+  ["excessive permissions", 6], ["privilege abuse", 6],
+  ["exposed database", 7], ["exposed server", 6],
+  ["forgotten server", 6], ["forgotten asset", 6],
+  ["attack surface", 5], ["exposed interface", 6],
+  ["supply chain attack", 7], ["third-party compromise", 7],
+  ["trusted relationship", 5], ["remote access", 4],
+
+  // Architecture et mécanismes de sécurité
+  ["network segmentation", 6], ["segmentation réseau", 6],
+  ["identity and access management", 5],
+  ["privilege escalation", 5], ["authentication bypass", 6],
+  ["multi-factor authentication", 4], ["mfa bypass", 7],
+  ["zero trust", 4], ["security architecture", 4],
+  ["single point of failure", 5], ["legacy system", 4],
+  ["système obsolète", 5], ["système industriel", 6],
+
+  // Analyses techniques et retours d'expérience
+  ["root cause", 5], ["post-mortem", 5],
+  ["incident response", 4], ["forensic investigation", 5],
+  ["attack timeline", 5], ["technical analysis", 3],
+  ["rapport d'incident", 5], ["analyse technique", 4],
+  ["retour d'expérience", 4], ["enquête", 3],
+
+  // Vulnérabilités : intéressantes surtout lorsqu'elles sont exploitées
+  ["actively exploited", 5], ["exploited in the wild", 6],
+  ["exploitation confirmed", 6], ["zero-day exploited", 7],
+  ["vulnerability exploited", 6], ["faille exploitée", 6],
+  ["vulnérabilité exploitée", 6], ["cve-", 0]
 ];
+
 
 function normalize(value = "") {
   return String(value)
@@ -68,19 +182,127 @@ function stripHtml(value = "") {
     .trim();
 }
 
+
 function scoreArticle(article) {
   const title = normalize(article.title);
   const description = normalize(article.description);
+  const text = `${title} ${description}`;
+  // Une intrusion ou une compromission doit être identifiable.
+  const incidentTerms = [
+    "breach", "compromised", "intrusion", "cyberattack",
+    "cyber attack", "data theft", "data exfiltration",
+    "ransomware", "unauthorized access", "hacked",
+    "compromission", "piratage", "attaque informatique",
+    "attaque cyber", "rançongiciel", "exfiltration",
+    "données volées", "accès non autorisé",
+    "data breach", "security breach", "network breach",
+    "system compromise", "stolen data"
+  ];
+
+  const mentionsIncident = incidentTerms.some(
+      term => text.includes(normalize(term))
+  );
   let score = 0;
 
+  // Le titre compte davantage que le résumé.
   for (const [word, weight] of KEYWORDS) {
     const keyword = normalize(word);
+
     if (title.includes(keyword)) score += weight * 3;
     if (description.includes(keyword)) score += weight;
   }
 
+  // Priorité éditoriale selon la victime.
+  const priorities = [
+    {
+      weight: 30,
+      terms: [
+        "critical infrastructure", "infrastructure critique",
+        "power grid", "electric grid", "water treatment",
+        "water supply", "hospital", "healthcare",
+        "pipeline", "nuclear", "scada",
+        "industrial control system", "operational technology",
+        "réseau électrique", "traitement de l'eau"
+      ]
+    },
+    {
+      weight: 20,
+      terms: [
+        "government", "government agency", "ministry",
+        "municipality", "public sector", "federal agency",
+        "administration", "ministère", "collectivité",
+        "service public"
+      ]
+    },
+    {
+      weight: 13,
+      terms: [
+        "cybersecurity company", "security vendor",
+        "security provider", "security firm",
+        "managed security", "entreprise de cybersécurité"
+      ]
+    },
+    {
+      weight: 8,
+      terms: [
+        "cloud provider", "cloud infrastructure",
+        "hyperscaler", "microsoft", "google",
+        "amazon web services", "social platform",
+        "online platform", "plateforme numérique"
+      ]
+    }
+  ];
+
+  const matchedPriority = priorities.find(priority =>
+      priority.terms.some(term => text.includes(normalize(term)))
+  );
+
+  if (matchedPriority) {
+    score += matchedPriority.weight;
+  }
+
+
+
+  if (mentionsIncident) {
+    score += 12;
+  }
+
+  // Bonus pour les explications des causes et des mécanismes.
+  const analysisTerms = [
+    "root cause", "post-mortem", "initial access",
+    "attack vector", "attack chain", "forensic",
+    "misconfiguration", "human error", "social engineering",
+    "cause de l'incident", "origine de l'attaque",
+    "erreur humaine", "mauvaise configuration",
+    "analyse technique", "enquête"
+  ];
+
+  if (analysisTerms.some(term => text.includes(normalize(term)))) {
+    score += 7;
+  }
+
+  // Une simple annonce de CVE ne doit pas dominer la veille.
+  const vulnerabilityOnlyTerms = [
+    "new vulnerability", "security update",
+    "patch released", "nouvelle vulnérabilité",
+    "mise à jour de sécurité"
+  ];
+
+  if (
+      vulnerabilityOnlyTerms.some(term => text.includes(normalize(term))) &&
+      !mentionsIncident
+  ) {
+    score -= 8;
+  }
+
+  // Écarter les articles qui ne décrivent aucun incident identifiable.
+  if (!mentionsIncident) {
+    return 0;
+  }
+
   return score;
 }
+
 
 function monthKey(dateString) {
   const date = new Date(dateString);
@@ -209,22 +431,50 @@ const relevantFetched = uniqueArticles(
   })
 );
 
-const latest = sortByImportance(relevantFetched)
-  .sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate))
-  .slice(0, MAX_RECENT)
-  .map(({ score, ...article }) => article);
+const previousLatestData = await readJson("latest.json", {
+  articles: []
+});
+
+const previousArticles = (previousLatestData.articles || [])
+    .filter(article => {
+      const date = new Date(article.pubDate).getTime();
+
+      return article.link &&
+          Number.isFinite(date) &&
+          date <= now.getTime() &&
+          date >= recentCutoff;
+    })
+    .map(article => ({ ...article, score: 0 }));
+
+const latest = sortByImportance(
+    uniqueArticles([
+      ...relevantFetched,
+      ...previousArticles
+    ])
+)
+    .slice(0, MAX_RECENT)
+    .map(({ score, ...article }) => article);
 
 const candidatesData = await readJson("candidates.json", { articles: [] });
 const archivesData = await readJson("archives.json", { months: {} });
+
+const candidateCutoff = now.getTime() -
+    (RETENTION_MONTHS + 1) * 31 * 24 * 60 * 60 * 1000;
 
 const combinedCandidates = uniqueArticles([
   ...(candidatesData.articles || []),
   ...fetchedArticles.filter(article => {
     const date = new Date(article.pubDate).getTime();
-    return article.link && Number.isFinite(date) &&
-      date <= now.getTime() && article.score >= MIN_SCORE;
+    return article.link &&
+        Number.isFinite(date) &&
+        date <= now.getTime() &&
+        date >= candidateCutoff &&
+        article.score >= MIN_SCORE;
   })
-]);
+]).filter(article => {
+  const date = new Date(article.pubDate).getTime();
+  return Number.isFinite(date) && date >= candidateCutoff;
+});
 
 // On archive un mois clôturé à partir du 3 du mois suivant,
 // pour laisser une petite marge aux flux RSS et aux exécutions GitHub Actions.
@@ -237,7 +487,6 @@ if (now.getUTCDate() >= 3) {
     const distance = monthDistanceFromCurrent(key, currentYear, currentMonthNumber);
 
     if (distance < 1 || distance > RETENTION_MONTHS) continue;
-    if (archivesData.months[key]) continue;
 
     const monthArticles = combinedCandidates.filter(
       article => monthKey(article.pubDate) === key

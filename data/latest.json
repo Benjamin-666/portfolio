@@ -1,45 +1,5 @@
+
 {
-  "updatedAt": "2026-12-09T19:04:42.950Z",
-  "articles": [
-    {
-      "title": "Explorateur de Windows : 3 alternatives open source à découvrir",
-      "link": "https://www.it-connect.fr/3-alternatives-explorateur-fichiers-windows/",
-      "description": "Files, Arke ou rustyfiles ? Découvrez ces trois explorateurs de fichiers open source pour Windows et leurs fonctions phares, au-delà de leur vitesse. Le post Explorateur de Windows : 3 alternatives open source à découvrir a été publié sur IT-Connect .",
-      "pubDate": "2026-12-09 17:05:35",
-      "source": "IT-Connect",
-      "domain": "it-connect.fr"
-    },
-    {
-      "title": "NemesIIS et iis2bleed : deux failles exposent les serveurs Web IIS à une prise de contrôle à distance",
-      "link": "https://www.it-connect.fr/nemesiis-iis2bleed-failles-iis-cve-2026-142748/",
-      "description": "NemesIIS et iis2bleed : deux failles d'IIS peuvent mener à une exécution de code à distance sans authentification. Voici comment protéger vos serveurs. Le post NemesIIS et iis2bleed : deux failles exposent les serveurs Web IIS à une prise de contrôle à distance a été publié sur IT-Connect .",
-      "pubDate": "2026-12-09 16:00:00",
-      "source": "IT-Connect",
-      "domain": "it-connect.fr"
-    },
-    {
-      "title": "Connecteur Microsoft 365 de Claude : Anthropic assouplit les règles le 9 décembre 2026",
-      "link": "https://www.it-connect.fr/claude-connecteur-microsoft-365-outils-ecriture/",
-      "description": "Le 9 décembre 2026, Anthropic assouplit les outils d'écriture du connecteur Microsoft 365 de Claude (e-mails, agenda, Teams). Voici comment garder la main. Le post Connecteur Microsoft 365 de Claude : Anthropic assouplit les règles le 9 décembre 2026 a été publié sur IT-Connect .",
-      "pubDate": "2026-12-09 15:29:00",
-      "source": "IT-Connect",
-      "domain": "it-connect.fr"
-    },
-    {
-      "title": "Thunderbird 162 : les boîtes partagées Microsoft 365 via Microsoft Graph sont prises en charge",
-      "link": "https://www.it-connect.fr/thunderbird-162-boites-partagees-microsoft-365/",
-      "description": "Thunderbird 162 ouvre l'accès aux boîtes aux lettres partagées Microsoft 365 via Graph et corrige 121 failles de sécurité. Voici l'essentiel à retenir. Le post Thunderbird 162 : les boîtes partagées Microsoft 365 via Microsoft Graph sont prises en charge a été publié sur IT-Connect .",
-      "pubDate": "2026-12-09 08:07:35",
-      "source": "IT-Connect",
-      "domain": "it-connect.fr"
-    },
-    {
-      "title": "BunkerWeb en production : protéger un serveur Nextcloud avec un WAF open source",
-      "link": "https://www.it-connect.fr/bunkerweb-proteger-serveur-nextcloud-waf-open-source/",
-      "description": "Protégez Nextcloud avec le WAF open source BunkerWeb : template dédié, mode detect, faux positifs, mode block et bannissement automatique des IP suspectes. Le post BunkerWeb en production : protéger un serveur Nextcloud avec un WAF open source a été publié sur IT-Connect .",
-      "pubDate": "2026-12-09 08:00:00",
-      "source": "IT-Connect",
-      "domain": "it-connect.fr"
-    }
-  ]
+  "updatedAt": null,
+  "articles": []
 }
