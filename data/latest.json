@@ -1,5 +1,69 @@
-
 {
-  "updatedAt": null,
-  "articles": []
+  "updatedAt": "2026-12-09T20:56:57.467Z",
+  "articles": [
+    {
+      "title": "Neural Override: The Evolution of a Python RAT That Uses AI to Plan Its Own Attacks and Target SCADA Systems",
+      "link": "https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/",
+      "description": "We analyze Neural Override, an AI-powered Windows RAT using Telegram for communication to run ransomware, DDoS, credential theft and SCADA commands. The post Neural Override: The Evolution of a Python RAT That Uses AI to Plan Its Own Attacks and Target SCADA Systems appeared first on Unit 42 .",
+      "pubDate": "2026-12-02 15:00:42",
+      "source": "Unit 42 - Palo Alto Networks",
+      "domain": "unit42.paloaltonetworks.com"
+    },
+    {
+      "title": "Tech Firms Dismantle Botnet That Turned 1.3M TV Boxes Into Proxies",
+      "link": "https://krebsonsecurity.com/2026/11/tech-firms-dismantle-botnet-that-turned-1-3m-tv-boxes-into-proxies/",
+      "description": "Google said today it worked with industry partners to dismantle a botnet made up of more than 1.3 million Android TV set-top boxes that ship with malicious software which secretly rents the user's Internet connection out to strangers and conducts advertising fraud. Experts involved in the takedown say the action is likely to sever the botnet's access to more than 10 million additional compromised systems, including other Internet of Things (IoT) products such as Android-based healthcare devices ",
+      "pubDate": "2026-11-03 02:24:31",
+      "source": "KrebsOnSecurity",
+      "domain": "krebsonsecurity.com"
+    },
+    {
+      "title": "Farm equipment giant AGCO reports business and manufacturing disruption after cyberattack",
+      "link": "https://therecord.media/agco-agriculture-company-ptx-hacked",
+      "description": "Georgia-based AGCO reported to the SEC that a cyberattack has shut down PTx — its flagship smart farming and autonomous system — since November.",
+      "pubDate": "2026-12-08 15:45:00",
+      "source": "The Record",
+      "domain": "therecord.media"
+    },
+    {
+      "title": "Emperador ransomware uses new SystemKiller tool to disable security",
+      "link": "https://www.bleepingcomputer.com/news/security/emperador-ransomware-uses-new-systemkiller-tool-to-disable-security/",
+      "description": "A relatively new ransomware group called Emperador is using a Microsoft-signed, custom tool called SystemKiller that can disable security products from 30 vendors before encrypting files. [...]",
+      "pubDate": "2026-12-09 11:00:00",
+      "source": "BleepingComputer",
+      "domain": "bleepingcomputer.com"
+    },
+    {
+      "title": "Cyberattacks Hit Several Munich Re Group Companies",
+      "link": "https://www.securityweek.com/cyberattacks-hit-several-munich-re-group-companies/",
+      "description": "The reinsurance giant took its internet-facing systems offline worldwide and is investigating whether customer data was compromised. The post Cyberattacks Hit Several Munich Re Group Companies appeared first on SecurityWeek .",
+      "pubDate": "2026-12-09 10:54:02",
+      "source": "SecurityWeek",
+      "domain": "securityweek.com"
+    },
+    {
+      "title": "CTO of ‘RansomwareHelp’ Indicted for Wire Fraud",
+      "link": "https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/",
+      "description": "The chief technology officer and co-founder of ransomwarehelp.com, a six year old Florida business that claimed to use \"advanced cryptographic tools\" to restore data locked by ransomware, has been charged with wire fraud after an FBI sting operation found the company was simply paying the attackers for a decryption key and charging victims a markup for work that was never performed.",
+      "pubDate": "2026-11-21 00:36:39",
+      "source": "KrebsOnSecurity",
+      "domain": "krebsonsecurity.com"
+    },
+    {
+      "title": "Australia Post Data Breach Impacts 5.3 Million People",
+      "link": "https://www.securityweek.com/australia-post-data-breach-impacts-5-3-million-people/",
+      "description": "The hackers accessed personal, contact, and employment information, but no banking or credit card details. The post Australia Post Data Breach Impacts 5.3 Million People appeared first on SecurityWeek .",
+      "pubDate": "2026-12-09 13:59:31",
+      "source": "SecurityWeek",
+      "domain": "securityweek.com"
+    },
+    {
+      "title": "NemesIIS flaw exposes Microsoft IIS servers to zero-click attacks",
+      "link": "https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/",
+      "description": "A critical vulnerability dubbed NemesIIS (CVE-2026-142748) in Microsoft's Internet Information Services (IIS) web server and ASP.NET can be exploited with a single unauthenticated HTTP request to breach corporate applications built on them, from Exchange email to RD Web Access and Citrix remote access portals. [...]",
+      "pubDate": "2026-12-09 09:00:37",
+      "source": "BleepingComputer",
+      "domain": "bleepingcomputer.com"
+    }
+  ]
 }
