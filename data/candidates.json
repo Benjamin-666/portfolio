@@ -198,6 +198,96 @@
       "source": "Google Threat Intelligence",
       "domain": "cloud.google.com",
       "score": 29
+    },
+    {
+      "title": "Sungrow Logger1000A",
+      "link": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-04",
+      "description": "View CSAF Summary Successful exploitation of these vulnerabilities could allow for an attacker to execute arbitrary code, gain unauthorized access to privileged accounts, or access hard-coded credentials. The following versions of Sungrow Logger1000A are affected: Logger1000A CVSS Vendor Equipment v3 9.9 Sungrow Logger1000A 4 Vulnerabilities Use of Hard-coded Credentials, Hidden Functionality, Improper Verification of Cryptographic Signature, Use of Hard-coded Cryptographic Key Background Critic",
+      "pubDate": "2026-12-10 12:00:00",
+      "source": "CISA - Infrastructures industrielles",
+      "domain": "cisa.gov",
+      "score": 18
+    },
+    {
+      "title": "Sunhillo Sureline",
+      "link": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-05",
+      "description": "View CSAF Summary Successful exploitation of these vulnerabilities could result in unauthenticated access, execution of arbitrary commands, and data exfiltration on the target device. The following versions of Sunhillo Sureline are affected: Sureline &lt;9.1.5 (CVE-2026-105819, CVE-2026-112350, CVE-2026-112351, CVE-2026-112352, CVE-2026-119676, CVE-2026-91031) CVSS Vendor Equipment v3 9.8 Sunhillo Sureline 5 Vulnerabilities Use of Hard-coded Credentials, Improper Limitation of a Pathname to a Re",
+      "pubDate": "2026-12-10 12:00:00",
+      "source": "CISA - Infrastructures industrielles",
+      "domain": "cisa.gov",
+      "score": 17
+    },
+    {
+      "title": "ShinyHunters FBI breach exposed sensitive data of at least 100,000 people",
+      "link": "https://www.bleepingcomputer.com/news/security/shinyhunters-fbi-breach-exposed-sensitive-data-of-at-least-100-000-people/",
+      "description": "The FBI informed Congress that the personal information of at least 100,000 people was compromised in a September cyberattack by the ShinyHunters extortion gang, warning that the total number of affected individuals will likely be significantly higher. [...]",
+      "pubDate": "2026-12-10 19:39:59",
+      "source": "BleepingComputer",
+      "domain": "bleepingcomputer.com",
+      "score": 27
+    },
+    {
+      "title": "Threat hunting with Wazuh: Finding threats that evade detection",
+      "link": "https://www.bleepingcomputer.com/news/security/threat-hunting-with-wazuh-finding-threats-that-evade-detection/",
+      "description": "Attackers increasingly use stolen credentials, legitimate system tools, and cloud services to evade automated security detection. Wazuh explains how proactive threat hunting can uncover compromised AWS access keys, eBPF-based Linux attacks, and Windows persistence techniques. [...]",
+      "pubDate": "2026-12-10 17:28:06",
+      "source": "BleepingComputer",
+      "domain": "bleepingcomputer.com",
+      "score": 28
+    },
+    {
+      "title": "Nestlé confirms cyberattack impacting customer, partner data",
+      "link": "https://www.bleepingcomputer.com/news/security/nestl-confirms-cyberattack-impacting-customer-partner-data/",
+      "description": "Nestlé has confirmed that attackers breached its systems and accessed information belonging to employees, consumers, and business partners. [...]",
+      "pubDate": "2026-12-10 14:04:41",
+      "source": "BleepingComputer",
+      "domain": "bleepingcomputer.com",
+      "score": 35
+    },
+    {
+      "title": "Raskin demands answers from FBI director over hacks that compromised sensitive data",
+      "link": "https://therecord.media/raskin-demands-answers-from-fbi-patel-over-data-breaches",
+      "description": "In a letter addressed to Patel on Wednesday, Rep. Jamie Raskin of Maryland asked him to appear before the committee by the end of the year.",
+      "pubDate": "2026-12-10 17:09:00",
+      "source": "The Record",
+      "domain": "therecord.media",
+      "score": 27
+    },
+    {
+      "title": "Nestlé confirms data breach after two hacking groups claim responsibility",
+      "link": "https://therecord.media/nestle-data-breach-two-groups-claim-hack",
+      "description": "Two cybercrime groups claimed data breaches of food and beverage giant Nestlé. The Swiss company confirmed a data breach but did not offer more specifics.",
+      "pubDate": "2026-12-10 14:21:00",
+      "source": "The Record",
+      "domain": "therecord.media",
+      "score": 36
+    },
+    {
+      "title": "German police dismantle Chaos ransomware network, four arrested in Ukraine",
+      "link": "https://therecord.media/germany-ransomware-blacksuit-chaos",
+      "description": "Ukrainian cyber police arrested four suspected members of the notorious Chaos ransomware gang as part of an international operation that also saw German police take down the group's infrastructure.",
+      "pubDate": "2026-12-10 13:30:00",
+      "source": "The Record",
+      "domain": "therecord.media",
+      "score": 32
+    },
+    {
+      "title": "Nestle Confirms Hackers Accessed Employee and Consumer Data",
+      "link": "https://www.securityweek.com/nestle-confirms-hackers-accessed-employee-and-consumer-data/",
+      "description": "The food and beverage giant is notifying affected individuals and authorities after confirming unauthorized access to company data. The post Nestle Confirms Hackers Accessed Employee and Consumer Data appeared first on SecurityWeek .",
+      "pubDate": "2026-12-10 13:25:16",
+      "source": "SecurityWeek",
+      "domain": "securityweek.com",
+      "score": 18
+    },
+    {
+      "title": "AI Attacks Hit at Least 17 States’ Unemployment Systems and 7 Take Portals Offline, AP Source Says",
+      "link": "https://www.securityweek.com/ai-attacks-hit-at-least-17-states-unemployment-systems-and-7-take-portals-offline-ap-source-says/",
+      "description": "The outages follow several high-profile cyberattacks that appeared to involve artificial intelligence tools, which have grown dramatically in capability. The post AI Attacks Hit at Least 17 States’ Unemployment Systems and 7 Take Portals Offline, AP Source Says appeared first on SecurityWeek .",
+      "pubDate": "2026-12-10 12:29:25",
+      "source": "SecurityWeek",
+      "domain": "securityweek.com",
+      "score": 18
     }
   ]
 }
