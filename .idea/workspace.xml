@@ -2,9 +2,9 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="a1aeffac-1b63-41fa-9bb4-195734948202" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/update-veille.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/update-veille.mjs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/veille_technologique.html" beforeDir="false" afterPath="$PROJECT_DIR$/veille_technologique.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/archives.json" beforeDir="false" afterPath="$PROJECT_DIR$/data/archives.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/candidates.json" beforeDir="false" afterPath="$PROJECT_DIR$/data/candidates.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/latest.json" beforeDir="false" afterPath="$PROJECT_DIR$/data/latest.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -83,7 +83,7 @@
       <updated>1781727096668</updated>
       <workItem from="1781727098469" duration="189000" />
       <workItem from="1781727580984" duration="532000" />
-      <workItem from="1796845107509" duration="7775000" />
+      <workItem from="1796845107509" duration="8114000" />
     </task>
     <servers />
   </component>
