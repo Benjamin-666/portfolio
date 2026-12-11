@@ -1019,28 +1019,63 @@ a.btn-stage:visited {
 .news-container {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 20px;
 }
 
-.news-item {
+/* Groupe contenant l'article et son résumé IA */
+.news-pair {
+    display: flex;
+    align-items: stretch;
+    gap: 30px;
+    position: relative;
+    width: 100%;
+}
+
+/* Trait horizontal entre les deux cartes */
+.news-pair:has(.ai-summary-card)::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 30px;
+    height: 2px;
+    background: var(--bleu);
+    transform: translate(-50%, -50%);
+}
+
+/* Carte de l'article et carte du résumé */
+.news-item,
+.ai-summary-card {
+    flex: 1 1 0;
+    min-width: 0;
     padding: 17px;
-
     border: 1px solid var(--bordure);
-    border-left: 4px solid var(--bleu);
     border-radius: 9px;
-
     background: var(--fond-carte);
     box-shadow: var(--ombre-legere);
 }
 
-.news-item h4 {
+/* Accent visuel de la carte article */
+.news-item {
+    border-left: 4px solid var(--bleu);
+}
+
+/* Accent visuel de la carte Résumé IA */
+.ai-summary-card {
+    border-left: 4px solid var(--bleu-fonce);
+}
+
+.news-item h4,
+.ai-summary-card h4 {
     margin-bottom: 8px;
 }
 
-.news-item p {
+.news-item p,
+.ai-summary-card p {
     margin: 6px 0;
     color: var(--texte-secondaire);
     font-size: 0.94rem;
+    line-height: 1.5;
 }
 
 .news-item small {
@@ -1056,6 +1091,28 @@ a.btn-stage:visited {
 .news-item a:hover {
     color: var(--rouge);
 }
+
+/* Adaptation aux écrans mobiles */
+@media (max-width: 700px) {
+    .news-pair {
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .news-pair:has(.ai-summary-card)::before {
+        top: 50%;
+        left: 50%;
+        width: 2px;
+        height: 24px;
+    }
+
+    .news-item,
+    .ai-summary-card {
+        width: 100%;
+        flex: 1 1 auto;
+    }
+}
+
 
 
 /* ==================================================

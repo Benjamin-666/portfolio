@@ -5,6 +5,7 @@
 // articles des mois terminés (conservation : 12 mois).
 
 import { readFile, writeFile } from "node:fs/promises";
+import { summarizeArticle } from "./summarize-article.mjs";
 
 const API_KEY = process.env.RSS2JSON_API_KEY;
 if (!API_KEY) {
@@ -346,6 +347,22 @@ function canonicalLink(link = "") {
   }
 }
 
+function attachStoredSummary(article) {
+  const key = canonicalLink(article.link);
+  if (!key) return article;
+
+  const storedSummary = summariesData[key];
+
+  if (!storedSummary || !storedSummary.summary) {
+    return article;
+  }
+
+  return {
+    ...article,
+    aiSummary: storedSummary
+  };
+}
+
 async function readJson(path, fallback) {
   try {
     return JSON.parse(await readFile(new URL(path, DATA_DIR), "utf8"));
@@ -451,6 +468,8 @@ const previousLatestData = await readJson("latest.json", {
   articles: []
 });
 
+const summariesData = await readJson("summaries.json", {});
+
 const previousArticles = (previousLatestData.articles || [])
     .filter(article => {
       const date = new Date(article.pubDate).getTime();
@@ -510,13 +529,27 @@ if (now.getUTCDate() >= 3) {
 
     if (distance < 1 || distance > RETENTION_MONTHS) continue;
 
-    const monthArticles = combinedCandidates.filter(
-      article => monthKey(article.pubDate) === key
+
+    const existingArchivedArticles = (
+        archivesData.months[key] || []
+    ).map(article => ({
+      ...article,
+      score: scoreArticle(article)
+    }));
+
+    const newMonthArticles = combinedCandidates.filter(
+        article => monthKey(article.pubDate) === key
     );
 
+    const monthArticles = [
+      ...existingArchivedArticles,
+      ...newMonthArticles
+    ];
+
     const selected = sortByImportance(uniqueArticles(monthArticles))
-      .slice(0, MAX_ARCHIVE_PER_MONTH)
-      .map(({ score, ...article }) => article);
+        .slice(0, MAX_ARCHIVE_PER_MONTH)
+        .map(({ score, ...article }) => article);
+
 
     if (selected.length > 0) {
       archivesData.months[key] = selected;
@@ -542,11 +575,81 @@ const retainedCandidates = combinedCandidates.filter(article => {
   return distance >= 0 && distance < candidateCutoffDistance;
 });
 
+// Génère les résumés manquants pour les articles publiés
+// dans les actualités et les archives.
+const articlesToSummarize = new Map();
+
+for (const article of latest) {
+  const key = canonicalLink(article.link);
+  if (key) articlesToSummarize.set(key, article);
+}
+
+for (const articles of Object.values(archivesData.months)) {
+  for (const article of articles) {
+    const key = canonicalLink(article.link);
+    if (key) articlesToSummarize.set(key, article);
+  }
+}
+
+for (const [key, article] of articlesToSummarize) {
+  // Un article déjà traité ne sera pas envoyé une seconde fois.
+  if (summariesData[key]) continue;
+
+  try {
+    console.log(`Génération du résumé : ${article.title}`);
+
+    const result = await summarizeArticle(article);
+
+    // Enregistre le résultat, même si le contenu est insuffisant
+    // ou inaccessible, afin de ne pas recommencer chaque jour.
+    if (result.status === "ok" && result.summary) {
+      summariesData[key] = {
+        ...result,
+        processedAt: now.toISOString()
+      };
+
+      console.log("Résumé IA enregistré.");
+    } else if (
+        result.status === "insufficient" ||
+        result.status === "inaccessible"
+    ) {
+      summariesData[key] = {
+        status: result.status,
+        reason: result.reason || "",
+        processedAt: now.toISOString()
+      };
+
+      console.log(`Résumé non disponible : ${result.status}`);
+    }
+  } catch (error) {
+    // Une erreur temporaire de l'API ne bloque pas les flux RSS.
+    console.error(
+        `Erreur de génération du résumé pour "${article.title}" :`,
+        error.message
+    );
+  }
+}
+
+// Sauvegarde permanente des résultats.
+await writeJson("summaries.json", summariesData);
+
+
+// Réassocie les résumés existants aux articles récents.
+const latestWithSummaries = latest.map(attachStoredSummary);
+
+// Réassocie les mêmes résumés aux articles archivés.
+for (const key of Object.keys(archivesData.months)) {
+  archivesData.months[key] = archivesData.months[key].map(
+      attachStoredSummary
+  );
+}
+
 archivesData.updatedAt = now.toISOString();
 candidatesData.articles = retainedCandidates;
+
 const latestData = {
   updatedAt: now.toISOString(),
-  articles: latest
+  articles: latestWithSummaries
 };
 
 await writeJson("latest.json", latestData);

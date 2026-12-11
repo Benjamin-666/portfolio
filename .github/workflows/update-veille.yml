@@ -24,13 +24,15 @@ jobs:
       - name: Générer les actualités et les archives
         env:
           RSS2JSON_API_KEY: ${{ secrets.RSS2JSON_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: gpt-5.4-mini
         run: node scripts/update-veille.mjs
 
       - name: Enregistrer les fichiers JSON dans GitHub
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/latest.json data/candidates.json data/archives.json
+          git add data/latest.json data/candidates.json data/archives.json data/summaries.json
           if git diff --cached --quiet; then
             echo "Aucun changement à enregistrer."
           else
