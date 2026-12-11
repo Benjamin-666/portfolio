@@ -19,7 +19,11 @@ function formatDate(value) {
         : date.toLocaleDateString("fr-FR");
 }
 
+
 function createArticleCard(article) {
+    const pair = createElement("div", "news-pair");
+
+    // Carte de l'article
     const card = createElement("article", "news-item");
 
     const heading = createElement("h4");
@@ -38,8 +42,24 @@ function createArticleCard(article) {
     );
 
     card.append(heading, description, meta);
-    return card;
+    pair.appendChild(card);
+
+    // Carte du résumé IA, uniquement s'il existe
+    const summaryText = article.aiSummary?.summary;
+
+    if (summaryText) {
+        const summaryCard = createElement("aside", "ai-summary-card");
+
+        const summaryHeading = createElement("h4", "", "Résumé IA");
+        const summaryParagraph = createElement("p", "", summaryText);
+
+        summaryCard.append(summaryHeading, summaryParagraph);
+        pair.appendChild(summaryCard);
+    }
+
+    return pair;
 }
+
 
 async function loadJson(path) {
     const response = await fetch(`${path}?v=${Date.now()}`, { cache: "no-store" });
