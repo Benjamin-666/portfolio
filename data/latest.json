@@ -1,4 +1,29 @@
 {
-  "updatedAt": null,
-  "articles": []
+  "updatedAt": "2026-12-11T09:57:05.403Z",
+  "articles": [
+    {
+      "title": "Les cyberattaques paralysent les usines et perturbent les opérations financières en Asie",
+      "link": "https://www.lemondeinformatique.fr/cybersecurite-conformite/les-cyberattaques-paralysent-les-usines-et-perturbent-les-operations-financieres-en-asie",
+      "description": "En Corée du Sud, LG Energy Solution a suspendu la production de ses quinze usines dans le monde à la suite d'une cyberattaque. Au Japon, l'éditeur de logiciels WHI Holdings a reporté son introduction en Bourse tandis que Rakuten Securities a dévoilé les circonstances d'une fuite massive de données. Ces incidents illustrent les répercussions des intrusions informatiques sur la continuité d'activité et le financement des entreprises.",
+      "pubDate": "2026-12-07 13:18:58",
+      "source": "Le Monde Informatique",
+      "domain": "lemondeinformatique.fr"
+    },
+    {
+      "title": "Threat hunting with Wazuh: Finding threats that evade detection",
+      "link": "https://www.bleepingcomputer.com/news/security/threat-hunting-with-wazuh-finding-threats-that-evade-detection/",
+      "description": "Attackers increasingly use stolen credentials, legitimate system tools, and cloud services to evade automated security detection. Wazuh explains how proactive threat hunting can uncover compromised AWS access keys, eBPF-based Linux attacks, and Windows persistence techniques. [...]",
+      "pubDate": "2026-12-10 17:28:06",
+      "source": "BleepingComputer",
+      "domain": "bleepingcomputer.com"
+    },
+    {
+      "title": "COLD RELIC: A Case Study in Impersonation and Compromise",
+      "link": "https://cloud.google.com/blog/topics/threat-intelligence/cold-relic-a-case-study-in-impersonation-and-compromise/",
+      "description": "Written by: Josh Murchie, John Wolfram, Joseph Spero, Peter Ukhanov, Fernando Tomlinson, Jr., Wesley Shields Introduction Over the past year, Mandiant has responded to a series of linked intrusions demonstrating how Russian cyber espionage group COLD RELIC (formerly tracked as COLDRIVER and UNC4057; also known as Star Blizzard, Callisto, and Gossamer Bear) turns a single cloud compromise into a springboard for ongoing third party compromise and espionage. Most recently, Mandiant investigated a 2",
+      "pubDate": "2026-11-17 14:00:00",
+      "source": "Google Threat Intelligence",
+      "domain": "cloud.google.com"
+    }
+  ]
 }
