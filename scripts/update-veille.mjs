@@ -12,66 +12,36 @@ if (!API_KEY) {
 }
 
 
+
 const FEEDS = [
-  // Sources francophones et institutionnelles
-  {
-    url: "https://www.cert.ssi.gouv.fr/feed/",
-    label: "CERT-FR"
-  },
-  {
-    url: "https://www.cert.ssi.gouv.fr/alerte/feed/",
-    label: "CERT-FR - Alertes"
-  },
-  {
-    url: "https://www.cisa.gov/cybersecurity-advisories/all.xml",
-    label: "CISA"
-  },
-  {
-    url: "https://www.cisa.gov/cybersecurity-advisories/ics-advisories.xml",
-    label: "CISA - Infrastructures industrielles"
-  },
+  { url: "https://www.cert.ssi.gouv.fr/feed/", label: "CERT-FR" },
+  { url: "https://www.cert.ssi.gouv.fr/alerte/feed/", label: "CERT-FR - Alertes" },
 
-  // Enquêtes et actualités internationales
-  {
-    url: "https://krebsonsecurity.com/feed/",
-    label: "KrebsOnSecurity"
-  },
-  {
-    url: "https://www.bleepingcomputer.com/feed/",
-    label: "BleepingComputer"
-  },
-  {
-    url: "https://therecord.media/feed",
-    label: "The Record"
-  },
-  {
-    url: "https://www.securityweek.com/feed/",
-    label: "SecurityWeek"
-  },
+  { url: "https://www.lemondeinformatique.fr/flux/cybersecurite-conformite.xml", label: "Le Monde Informatique" },
+  { url: "https://www.zataz.com/feed/", label: "ZATAZ" },
+  { url: "https://www.zataz.com/search/fuite/feed/rss2/", label: "ZATAZ - Fuites de données" },
 
-  // Recherche et renseignement sur les menaces
-  {
-    url: "https://unit42.paloaltonetworks.com/feed/",
-    label: "Unit 42 - Palo Alto Networks"
-  },
-  {
-    url: "https://cloudblog.withgoogle.com/topics/threat-intelligence/rss/",
-    label: "Google Threat Intelligence"
-  },
-  {
-    url: "https://blog.talosintelligence.com/rss/",
-    label: "Cisco Talos"
-  }
+  { url: "https://krebsonsecurity.com/feed/", label: "KrebsOnSecurity" },
+  { url: "https://www.bleepingcomputer.com/feed/", label: "BleepingComputer" },
+  { url: "https://therecord.media/feed", label: "The Record" },
+  { url: "https://www.securityweek.com/feed/", label: "SecurityWeek" },
+  { url: "https://cyberscoop.com/feed/", label: "CyberScoop" },
+
+  // Sources techniques complémentaires, moins prioritaires
+  { url: "https://unit42.paloaltonetworks.com/feed/", label: "Unit 42 - Palo Alto Networks" },
+  { url: "https://cloudblog.withgoogle.com/topics/threat-intelligence/rss/", label: "Google Threat Intelligence" },
+  { url: "https://blog.talosintelligence.com/rss/", label: "Cisco Talos" }
 ];
+
 
 
 const MAX_RECENT = 8;
 const MAX_ARCHIVE_PER_MONTH = 5;
 const RETENTION_MONTHS = 12;
-const MIN_SCORE = 8;
+const MIN_SCORE = 25;
 const DATA_DIR = new URL("../data/", import.meta.url);
 
-
+/*
 const KEYWORDS = [
   // Intrusions et compromissions confirmées
   ["cyberattack", 6], ["cyber attack", 6],
@@ -160,7 +130,7 @@ const KEYWORDS = [
   ["vulnerability exploited", 6], ["faille exploitée", 6],
   ["vulnérabilité exploitée", 6], ["cve-", 0]
 ];
-
+*/
 
 function normalize(value = "") {
   return String(value)
@@ -183,125 +153,171 @@ function stripHtml(value = "") {
 }
 
 
+
 function scoreArticle(article) {
-  const title = normalize(article.title);
-  const description = normalize(article.description);
+  const title = normalize(article.title || "");
+  const description = normalize(article.description || "");
   const text = `${title} ${description}`;
-  // Une intrusion ou une compromission doit être identifiable.
+
+  // Il faut qu'un incident réel soit mentionné.
   const incidentTerms = [
-    "breach", "compromised", "intrusion", "cyberattack",
-    "cyber attack", "data theft", "data exfiltration",
-    "ransomware", "unauthorized access", "hacked",
-    "compromission", "piratage", "attaque informatique",
-    "attaque cyber", "rançongiciel", "exfiltration",
-    "données volées", "accès non autorisé",
-    "data breach", "security breach", "network breach",
-    "system compromise", "stolen data"
+    "data breach", "security breach", "cyberattack", "cyber attack",
+    "hacked", "compromised", "intrusion", "unauthorized access",
+    "data theft", "data exfiltration", "stolen data",
+    "ransomware attack", "compromission", "piratage",
+    "attaque informatique", "attaque cyber", "acces non autorise",
+    "donnees volees", "exfiltration"
   ];
 
-  const mentionsIncident = incidentTerms.some(
-      term => text.includes(normalize(term))
+  // Le mécanisme doit être suffisamment concret et inhabituel.
+  const mechanismTerms = [
+    "default password", "default credentials", "weak password",
+    "password reuse", "mot de passe par defaut", "mot de passe faible",
+    "forgotten account", "dormant account", "unused account",
+    "compte oublie", "compte inactif",
+    "exposed admin", "exposed administration", "exposed interface",
+    "exposed server", "publicly exposed", "interface exposee",
+    "serveur expose", "serveur de test", "test server",
+    "misconfiguration", "misconfigured", "mauvaise configuration",
+    "cloud misconfiguration", "bucket exposed", "database exposed",
+    "base de donnees exposee", "stockage expose",
+    "service desk impersonation",
+    "social engineering", "ingenierie sociale",
+    "identity verification", "verification d'identite",
+    "mfa fatigue", "mfa bypass", "bypass mfa",
+    "exposed vpn", "vpn exposed",
+    "excessive permissions", "overprivileged",
+    "droits excessifs", "permissions excessives",
+    "stolen credentials", "credentials stolen",
+    "identifiants voles", "identifiants exposes",
+    "human error", "human mistake", "erreur humaine",
+
+    // Compromission d'un prestataire ou d'un fournisseur
+    "third-party compromise", "third party compromise",
+    "compromised supplier", "supplier breach",
+    "prestataire compromis", "sous-traitant compromis",
+    "fournisseur compromis",
+
+    // Indices génériques à associer à un incident précis
+    "third-party", "third party", "supplier", "contractor",
+    "prestataire", "sous-traitant", "fournisseur",
+    "help desk", "helpdesk", "service desk",
+    "remote access", "acces distant",
+    "aws", "google", "microsoft", "apple",
+    "edf", "enedis", "rte", "orange", "airbus",
+    "hopital", "hospital", "ministere", "collectivite",
+    "mairie", "prefecture", "operateur telecom",
+    "reseau electrique",
+  ];
+
+  const hasIncident = incidentTerms.some(term => text.includes(term));
+  const hasMechanism = mechanismTerms.some(term => text.includes(term));
+  const genericTerms = [
+    "third-party", "third party", "supplier", "contractor",
+    "prestataire", "sous-traitant", "fournisseur",
+    "help desk", "helpdesk", "service desk",
+    "remote access", "acces distant",
+    "aws", "google", "microsoft", "apple",
+    "edf", "enedis", "rte", "orange", "airbus",
+    "hopital", "hospital", "ministere", "collectivite",
+    "mairie", "prefecture", "operateur telecom",
+    "reseau electrique"
+  ];
+
+  const hasSpecificMechanism = mechanismTerms.some(term =>
+      !genericTerms.includes(term) && text.includes(term)
   );
-  let score = 0;
 
-  // Le titre compte davantage que le résumé.
-  for (const [word, weight] of KEYWORDS) {
-    const keyword = normalize(word);
-
-    if (title.includes(keyword)) score += weight * 3;
-    if (description.includes(keyword)) score += weight;
-  }
-
-  // Priorité éditoriale selon la victime.
-  const priorities = [
-    {
-      weight: 30,
-      terms: [
-        "critical infrastructure", "infrastructure critique",
-        "power grid", "electric grid", "water treatment",
-        "water supply", "hospital", "healthcare",
-        "pipeline", "nuclear", "scada",
-        "industrial control system", "operational technology",
-        "réseau électrique", "traitement de l'eau"
-      ]
-    },
-    {
-      weight: 20,
-      terms: [
-        "government", "government agency", "ministry",
-        "municipality", "public sector", "federal agency",
-        "administration", "ministère", "collectivité",
-        "service public"
-      ]
-    },
-    {
-      weight: 13,
-      terms: [
-        "cybersecurity company", "security vendor",
-        "security provider", "security firm",
-        "managed security", "entreprise de cybersécurité"
-      ]
-    },
-    {
-      weight: 8,
-      terms: [
-        "cloud provider", "cloud infrastructure",
-        "hyperscaler", "microsoft", "google",
-        "amazon web services", "social platform",
-        "online platform", "plateforme numérique"
-      ]
+  const hasGenericTerm = genericTerms.some(term => {
+    if (/^[a-z0-9]{2,4}$/.test(term)) {
+      return new RegExp(`\\b${term}\\b`).test(text);
     }
+    return text.includes(term);
+  });
+
+  if (!hasIncident || !hasMechanism) return 0;
+
+// Un terme générique doit être accompagné d'un mécanisme concret.
+  if (hasGenericTerm && !hasSpecificMechanism) return 0;
+
+
+  let score = 25;
+
+  // Organisations de la liste prioritaire et grandes cibles françaises.
+  const priorityTargets = [
+    "national security agency", "central intelligence agency",
+    "us department of defense", "pentagon", "us cyber command",
+    "government communications headquarters", "secret intelligence service",
+    "direction generale de la securite exterieure", "anssi",
+    "bundesnachrichtendienst", "federal office for information security",
+    "unit 8200", "mossad", "federal security service",
+    "ministry of state security", "australian signals directorate",
+
+    "federal reserve", "european central bank", "bank of england",
+    "banque de france", "swiss national bank",
+    "bank for international settlements", "swift",
+    "depository trust", "new york stock exchange", "nasdaq",
+    "visanet", "mastercard",
+
+    "google", "alphabet", "microsoft", "amazon web services",
+    "apple", "cloudflare", "akamai",
+    "palo alto networks", "crowdstrike", "ibm security", "palantir",
+
+    "bahnhof", "pionen", "swiss fort knox", "switch supernap",
+    "iron mountain", "lefdal mine datacenter", "icann", "cern",
+
+    "international atomic energy agency",
+    "national nuclear security administration",
+    "commissariat a l'energie atomique", "nasa", "european space agency",
+    "lockheed martin",
+
+    // Autres organisations françaises et infrastructures critiques
+    "edf", "enedis", "rte", "orange", "airbus",
+    "hopital", "hospital", "ministere", "collectivite",
+    "mairie", "prefecture", "operateur telecom", "reseau electrique"
   ];
 
-  const matchedPriority = priorities.find(priority =>
-      priority.terms.some(term => text.includes(normalize(term)))
-  );
-
-  if (matchedPriority) {
-    score += matchedPriority.weight;
-  }
-
-
-
-  if (mentionsIncident) {
+  if (priorityTargets.some(term => text.includes(normalize(term)))) {
     score += 12;
   }
 
-  // Bonus pour les explications des causes et des mécanismes.
-  const analysisTerms = [
-    "root cause", "post-mortem", "initial access",
-    "attack vector", "attack chain", "forensic",
-    "misconfiguration", "human error", "social engineering",
+  // Priorité géographique : France, puis Europe.
+  const franceTerms = [
+    "france", "francais", "francaise", "paris",
+    "ministere francais", "hopital francais",
+    "collectivite francaise", "anssi", "cert-fr"
+  ];
+
+  const europeTerms = [
+    "europe", "european", "europeen", "europeenne",
+    "européen", "européenne", "allemagne", "germany",
+    "royaume-uni", "united kingdom", "belgique", "belgium",
+    "suisse", "switzerland", "italie", "italy",
+    "espagne", "spain", "pays-bas", "netherlands"
+  ];
+
+  if (franceTerms.some(term => text.includes(normalize(term)))) {
+    score += 8;
+  } else if (europeTerms.some(term => text.includes(normalize(term)))) {
+    score += 4;
+  }
+
+  // Bonus si l'article explique explicitement la cause.
+  const explanationTerms = [
+    "root cause", "how attackers gained access",
+    "initial access", "attack vector", "post-mortem",
     "cause de l'incident", "origine de l'attaque",
-    "erreur humaine", "mauvaise configuration",
-    "analyse technique", "enquête"
+    "comment les pirates", "point d'entree",
+    "a permis aux attaquants", "a permis aux pirates"
   ];
 
-  if (analysisTerms.some(term => text.includes(normalize(term)))) {
-    score += 7;
-  }
-
-  // Une simple annonce de CVE ne doit pas dominer la veille.
-  const vulnerabilityOnlyTerms = [
-    "new vulnerability", "security update",
-    "patch released", "nouvelle vulnérabilité",
-    "mise à jour de sécurité"
-  ];
-
-  if (
-      vulnerabilityOnlyTerms.some(term => text.includes(normalize(term))) &&
-      !mentionsIncident
-  ) {
-    score -= 8;
-  }
-
-  // Écarter les articles qui ne décrivent aucun incident identifiable.
-  if (!mentionsIncident) {
-    return 0;
+  if (explanationTerms.some(term => text.includes(normalize(term)))) {
+    score += 8;
   }
 
   return score;
 }
+
 
 
 function monthKey(dateString) {
@@ -444,7 +460,8 @@ const previousArticles = (previousLatestData.articles || [])
           date <= now.getTime() &&
           date >= recentCutoff;
     })
-    .map(article => ({ ...article, score: 0 }));
+    .map(article => ({ ...article, score: scoreArticle(article) }))
+    .filter(article => article.score >= MIN_SCORE);
 
 const latest = sortByImportance(
     uniqueArticles([
@@ -462,7 +479,10 @@ const candidateCutoff = now.getTime() -
     (RETENTION_MONTHS + 1) * 31 * 24 * 60 * 60 * 1000;
 
 const combinedCandidates = uniqueArticles([
-  ...(candidatesData.articles || []),
+  ...(candidatesData.articles || []).map(article => ({
+    ...article,
+    score: scoreArticle(article)
+  })),
   ...fetchedArticles.filter(article => {
     const date = new Date(article.pubDate).getTime();
     return article.link &&
@@ -473,7 +493,9 @@ const combinedCandidates = uniqueArticles([
   })
 ]).filter(article => {
   const date = new Date(article.pubDate).getTime();
-  return Number.isFinite(date) && date >= candidateCutoff;
+  return Number.isFinite(date) &&
+      date >= candidateCutoff &&
+      article.score >= MIN_SCORE;
 });
 
 // On archive un mois clôturé à partir du 3 du mois suivant,
