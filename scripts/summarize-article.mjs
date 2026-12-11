@@ -398,6 +398,7 @@ async function extractArticleContent(value) {
         };
 
     } catch (error) {
+        console.error("Erreur lors de la récupération de l'article :", error);
         return {
             status: "inaccessible",
             reason: error.message === "Délai de connexion dépassé."
