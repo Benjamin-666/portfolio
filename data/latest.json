@@ -1,6 +1,14 @@
 {
-  "updatedAt": "2026-12-11T23:06:07.875Z",
+  "updatedAt": "2026-12-12T20:51:49.715Z",
   "articles": [
+    {
+      "title": "US Labor Department coordinating with states after cyberattacks on unemployment systems",
+      "link": "https://therecord.media/dept-of-labor-coordinating-with-states-unemployment-incident",
+      "description": "The Department of Labor told Recorded Future News that it is coordinating with multiple state agencies to address the outages, which were first reported on Thursday.",
+      "pubDate": "2026-12-11 18:55:00",
+      "source": "The Record",
+      "domain": "therecord.media"
+    },
     {
       "title": "Les cyberattaques paralysent les usines et perturbent les opérations financières en Asie",
       "link": "https://www.lemondeinformatique.fr/cybersecurite-conformite/les-cyberattaques-paralysent-les-usines-et-perturbent-les-operations-financieres-en-asie",
