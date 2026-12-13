@@ -1,13 +1,19 @@
 {
   "https://www.lemondeinformatique.fr/cybersecurite-conformite/les-cyberattaques-paralysent-les-usines-et-perturbent-les-operations-financieres-en-asie": {
-    "status": "inaccessible",
-    "reason": "Impossible de récupérer le contenu de la page.",
-    "processedAt": "2026-12-13T18:31:53.524Z"
+    "status": "ok",
+    "target": "LG Energy Solution, WHI Holdings, Rakuten Securities",
+    "compromise": "production halt at LG Energy Solution; theft of personal files at WHI Holdings; leakage of 4.41 million personal records at Rakuten Securities",
+    "method": "suspected ransomware; cloud storage intrusion lacking MFA; API vulnerability and misconfigured WAF",
+    "group": "",
+    "summary": "Des cyberattaques ont paralysé les usines de LG Energy Solution, entraînant une suspension de la production dans plusieurs sites, et ont forcé WHI Holdings à reporter son introduction en Bourse après le vol de plus de 2 000 fichiers personnels depuis un stockage cloud non protégé par MFA. Rakuten Securities a subi une fuite de 4,41 millions d’enregistrements à cause d’une vulnérabilité d’API et d’une configuration WAF déficiente. Aucun groupe responsable n’a été identifié, bien que l’incident chez LG soit suspecté d’être un ransomware. Ces incidents illustrent les impacts opérationnels et financiers des failles de sécurité dans les entreprises asiatiques.",
+    "articleTitle": "Les cyberattaques paralysent les usines et perturbent les opérations financières en Asie",
+    "articleUrl": "https://www.lemondeinformatique.fr/cybersecurite-conformite/les-cyberattaques-paralysent-les-usines-et-perturbent-les-operations-financieres-en-asie",
+    "processedAt": "2026-12-13T19:49:46.547Z"
   },
   "https://www.bleepingcomputer.com/news/security/threat-hunting-with-wazuh-finding-threats-that-evade-detection": {
-    "status": "inaccessible",
-    "reason": "Impossible de récupérer le contenu de la page.",
-    "processedAt": "2026-12-13T18:31:53.524Z"
+    "status": "insufficient",
+    "reason": "Les informations disponibles ne permettent pas un résumé fiable.",
+    "processedAt": "2026-12-13T19:49:46.547Z"
   },
   "https://cloud.google.com/blog/topics/threat-intelligence/cold-relic-a-case-study-in-impersonation-and-compromise": {
     "status": "inaccessible",
@@ -15,8 +21,14 @@
     "processedAt": "2026-12-13T18:31:53.524Z"
   },
   "https://therecord.media/dept-of-labor-coordinating-with-states-unemployment-incident": {
-    "status": "inaccessible",
-    "reason": "Impossible de récupérer le contenu de la page.",
-    "processedAt": "2026-12-13T18:31:53.524Z"
+    "status": "ok",
+    "target": "les systèmes d'assurance‑chômage des États américains",
+    "compromise": "interruption du service des plateformes d'assurance‑chômage",
+    "method": "attaques assistées par IA avec outils automatisés (Artex, Cairn)",
+    "group": "",
+    "summary": "Plus d'une douzaine d'États américains connaissent des pannes de leurs plateformes d'assurance‑chômage suite à des cyberattaques. Le Département du Travail coordonne avec les agences étatiques pour restaurer les services, dont plusieurs sites sont totalement hors ligne. Les attaques, qualifiées d'« AI‑backed », utilisent des outils automatisés tels qu'Artex et Cairn. Aucun groupe n'est officiellement identifié, bien que le groupe APT41 soit évoqué comme possible responsable.",
+    "articleTitle": "US Labor Department coordinating with states after cyberattacks on unemployment systems | The Record from Recorded Future News",
+    "articleUrl": "https://therecord.media/dept-of-labor-coordinating-with-states-unemployment-incident",
+    "processedAt": "2026-12-13T19:49:46.547Z"
   }
 }

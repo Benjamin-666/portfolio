@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T18:37:40.050Z",
+  "updatedAt": "2026-12-13T19:49:46.547Z",
   "articles": [
     {
       "title": "US Labor Department coordinating with states after cyberattacks on unemployment systems",
@@ -7,7 +7,18 @@
       "description": "The Department of Labor told Recorded Future News that it is coordinating with multiple state agencies to address the outages, which were first reported on Thursday.",
       "pubDate": "2026-12-11 18:55:00",
       "source": "The Record",
-      "domain": "therecord.media"
+      "domain": "therecord.media",
+      "aiSummary": {
+        "status": "ok",
+        "target": "les systèmes d'assurance‑chômage des États américains",
+        "compromise": "interruption du service des plateformes d'assurance‑chômage",
+        "method": "attaques assistées par IA avec outils automatisés (Artex, Cairn)",
+        "group": "",
+        "summary": "Plus d'une douzaine d'États américains connaissent des pannes de leurs plateformes d'assurance‑chômage suite à des cyberattaques. Le Département du Travail coordonne avec les agences étatiques pour restaurer les services, dont plusieurs sites sont totalement hors ligne. Les attaques, qualifiées d'« AI‑backed », utilisent des outils automatisés tels qu'Artex et Cairn. Aucun groupe n'est officiellement identifié, bien que le groupe APT41 soit évoqué comme possible responsable.",
+        "articleTitle": "US Labor Department coordinating with states after cyberattacks on unemployment systems | The Record from Recorded Future News",
+        "articleUrl": "https://therecord.media/dept-of-labor-coordinating-with-states-unemployment-incident",
+        "processedAt": "2026-12-13T19:49:46.547Z"
+      }
     },
     {
       "title": "Les cyberattaques paralysent les usines et perturbent les opérations financières en Asie",
@@ -15,7 +26,18 @@
       "description": "En Corée du Sud, LG Energy Solution a suspendu la production de ses quinze usines dans le monde à la suite d'une cyberattaque. Au Japon, l'éditeur de logiciels WHI Holdings a reporté son introduction en Bourse tandis que Rakuten Securities a dévoilé les circonstances d'une fuite massive de données. Ces incidents illustrent les répercussions des intrusions informatiques sur la continuité d'activité et le financement des entreprises.",
       "pubDate": "2026-12-07 13:18:58",
       "source": "Le Monde Informatique",
-      "domain": "lemondeinformatique.fr"
+      "domain": "lemondeinformatique.fr",
+      "aiSummary": {
+        "status": "ok",
+        "target": "LG Energy Solution, WHI Holdings, Rakuten Securities",
+        "compromise": "production halt at LG Energy Solution; theft of personal files at WHI Holdings; leakage of 4.41 million personal records at Rakuten Securities",
+        "method": "suspected ransomware; cloud storage intrusion lacking MFA; API vulnerability and misconfigured WAF",
+        "group": "",
+        "summary": "Des cyberattaques ont paralysé les usines de LG Energy Solution, entraînant une suspension de la production dans plusieurs sites, et ont forcé WHI Holdings à reporter son introduction en Bourse après le vol de plus de 2 000 fichiers personnels depuis un stockage cloud non protégé par MFA. Rakuten Securities a subi une fuite de 4,41 millions d’enregistrements à cause d’une vulnérabilité d’API et d’une configuration WAF déficiente. Aucun groupe responsable n’a été identifié, bien que l’incident chez LG soit suspecté d’être un ransomware. Ces incidents illustrent les impacts opérationnels et financiers des failles de sécurité dans les entreprises asiatiques.",
+        "articleTitle": "Les cyberattaques paralysent les usines et perturbent les opérations financières en Asie",
+        "articleUrl": "https://www.lemondeinformatique.fr/cybersecurite-conformite/les-cyberattaques-paralysent-les-usines-et-perturbent-les-operations-financieres-en-asie",
+        "processedAt": "2026-12-13T19:49:46.547Z"
+      }
     },
     {
       "title": "Threat hunting with Wazuh: Finding threats that evade detection",
