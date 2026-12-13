@@ -132,7 +132,13 @@ for (const address of [
 for (const [address, prefix] of blockedIPv6) {
     blockedAddresses.addSubnet(address, prefix, "ipv6");
 }
-
+console.error(
+    "Diagnostic après initialisation IPv6 :",
+    "104.18.42.30 =", blockedAddresses.check("104.18.42.30", "ipv4"),
+    "| 172.66.135.165 =", blockedAddresses.check("172.66.135.165", "ipv4"),
+    "| 192.178.142.101 =", blockedAddresses.check("192.178.142.101", "ipv4"),
+    "| 8.8.8.8 =", blockedAddresses.check("8.8.8.8", "ipv4")
+);
 function isBlockedAddress(address, family) {
     const type = family === 4 ? "ipv4" : "ipv6";
 
