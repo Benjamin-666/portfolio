@@ -4,7 +4,7 @@ import { BlockList, isIP } from "node:net";
 import http from "node:http";
 import https from "node:https";
 
-const OPENAI_API_URL = "https://api.openai.com/v1/responses";
+const GROQ_API_URL = "https://api.groq.com/openai/v1/responses";
 
 const MIN_CONTENT_LENGTH = 1200;
 const MAX_CONTENT_LENGTH = 18000;
@@ -460,15 +460,15 @@ function validateSummary(result) {
 }
 
 async function generateSummary(article, content) {
-    const apiKey = process.env.OPENAI_API_KEY;
-    const model = process.env.OPENAI_MODEL;
+    const apiKey = process.env.GROQ_API_KEY;
+    const model = process.env.GROQ_MODEL;
 
     if (!apiKey) {
-        throw new Error("La variable OPENAI_API_KEY est absente.");
+        throw new Error("La variable GROQ_API_KEY est absente.");
     }
 
     if (!model) {
-        throw new Error("La variable OPENAI_MODEL est absente.");
+        throw new Error("La variable GROQ_MODEL est absente.");
     }
 
     const prompt = `
@@ -500,7 +500,7 @@ Contenu :
 ${content}
 `;
 
-    const response = await fetch(OPENAI_API_URL, {
+    const response = await fetch(GROQ_API_URL, {
         method: "POST",
         headers: {
             "Authorization": `Bearer ${apiKey}`,
@@ -546,17 +546,17 @@ ${content}
     try {
         data = await response.json();
     } catch {
-        throw new Error("OpenAI a retourné une réponse JSON invalide.");
+        throw new Error("Groq a retourné une réponse JSON invalide.");
     }
 
     if (!data || typeof data !== "object" || Array.isArray(data)) {
-        throw new Error("Format de réponse OpenAI invalide.");
+        throw new Error("Format de réponse Groq invalide.");
     }
 
 
     if (!response.ok) {
         throw new Error(
-            `Erreur OpenAI ${response.status} : ${
+            `Erreur Groq ${response.status} : ${
                 data.error?.message || "Erreur inconnue."
             }`
         );
@@ -565,7 +565,7 @@ ${content}
 
     if (data.status !== "completed") {
         throw new Error(
-            `Réponse OpenAI incomplète : ${data.status || "statut inconnu"}.`
+            `Réponse Groq incomplète : ${data.status || "statut inconnu"}.`
         );
     }
 
@@ -576,7 +576,7 @@ ${content}
         .find(item => item.type === "refusal");
 
     if (refusal) {
-        throw new Error("OpenAI a refusé de traiter cet article.");
+        throw new Error("Groq a refusé de traiter cet article.");
     }
 
     const outputText = outputItems
@@ -594,11 +594,11 @@ ${content}
     try {
         result = JSON.parse(outputText);
     } catch {
-        throw new Error("La réponse OpenAI n'est pas un JSON valide.");
+        throw new Error("La réponse Groq n'est pas un JSON valide.");
     }
 
     if (!result || typeof result !== "object" || Array.isArray(result)) {
-        throw new Error("La réponse OpenAI possède un format invalide.");
+        throw new Error("La réponse Groq possède un format invalide.");
     }
 
 
