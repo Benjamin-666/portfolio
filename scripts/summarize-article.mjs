@@ -67,7 +67,9 @@ function extractTextFromHtml(html) {
 }
 
 
-const blockedAddresses = new BlockList();
+
+const blockedIPv4Addresses = new BlockList();
+const blockedIPv6Addresses = new BlockList();
 
 const blockedIPv4 = [
     ["0.0.0.0", 8],
@@ -87,7 +89,7 @@ const blockedIPv4 = [
 ];
 
 for (const [address, prefix] of blockedIPv4) {
-    blockedAddresses.addSubnet(address, prefix, "ipv4");
+    blockedIPv4Addresses.addSubnet(address, prefix, "ipv4");
 }
 
 const blockedIPv6 = [
@@ -104,46 +106,24 @@ const blockedIPv6 = [
     ["2002::", 16],
     ["3fff::", 20]
 ];
-console.error(
-    "Diagnostic BlockList :",
-    "IP publique 8.8.8.8 =",
-    blockedAddresses.check("8.8.8.8", "ipv4"),
-    "| IP privée 172.20.0.1 =",
-    blockedAddresses.check("172.20.0.1", "ipv4")
-);
-console.error(
-    "Règles BlockList :",
-    blockedAddresses.rules
-);
 
-for (const address of [
-    "172.64.145.226",
-    "51.45.48.215",
-    "172.66.135.165",
-    "192.178.212.113"
-]) {
-    console.error(
-        "Test adresse publique :",
-        address,
-        "=>",
-        blockedAddresses.check(address, "ipv4")
-    );
-}
 for (const [address, prefix] of blockedIPv6) {
-    blockedAddresses.addSubnet(address, prefix, "ipv6");
+    blockedIPv6Addresses.addSubnet(address, prefix, "ipv6");
 }
-console.error(
-    "Diagnostic après initialisation IPv6 :",
-    "104.18.42.30 =", blockedAddresses.check("104.18.42.30", "ipv4"),
-    "| 172.66.135.165 =", blockedAddresses.check("172.66.135.165", "ipv4"),
-    "| 192.178.142.101 =", blockedAddresses.check("192.178.142.101", "ipv4"),
-    "| 8.8.8.8 =", blockedAddresses.check("8.8.8.8", "ipv4")
-);
-function isBlockedAddress(address, family) {
-    const type = family === 4 ? "ipv4" : "ipv6";
 
-    return blockedAddresses.check(address, type);
+function isBlockedAddress(address, family) {
+    if (family === 4) {
+        return blockedIPv4Addresses.check(address, "ipv4");
+    }
+
+    if (family === 6) {
+        return blockedIPv6Addresses.check(address, "ipv6");
+    }
+
+    // Toute famille inconnue est refusée par sécurité.
+    return true;
 }
+
 
 async function validateArticleUrl(value) {
     const url = new URL(value);
