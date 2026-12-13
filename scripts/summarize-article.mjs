@@ -111,6 +111,24 @@ console.error(
     "| IP privée 172.20.0.1 =",
     blockedAddresses.check("172.20.0.1", "ipv4")
 );
+console.error(
+    "Règles BlockList :",
+    blockedAddresses.rules
+);
+
+for (const address of [
+    "172.64.145.226",
+    "51.45.48.215",
+    "172.66.135.165",
+    "192.178.212.113"
+]) {
+    console.error(
+        "Test adresse publique :",
+        address,
+        "=>",
+        blockedAddresses.check(address, "ipv4")
+    );
+}
 for (const [address, prefix] of blockedIPv6) {
     blockedAddresses.addSubnet(address, prefix, "ipv6");
 }
