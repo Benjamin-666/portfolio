@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T19:49:46.547Z",
+  "updatedAt": "2026-12-13T19:52:51.866Z",
   "articles": [
     {
       "title": "US Labor Department coordinating with states after cyberattacks on unemployment systems",
@@ -53,7 +53,18 @@
       "description": "Written by: Josh Murchie, John Wolfram, Joseph Spero, Peter Ukhanov, Fernando Tomlinson, Jr., Wesley Shields Introduction Over the past year, Mandiant has responded to a series of linked intrusions demonstrating how Russian cyber espionage group COLD RELIC (formerly tracked as COLDRIVER and UNC4057; also known as Star Blizzard, Callisto, and Gossamer Bear) turns a single cloud compromise into a springboard for ongoing third party compromise and espionage. Most recently, Mandiant investigated a 2",
       "pubDate": "2026-11-17 14:00:00",
       "source": "Google Threat Intelligence",
-      "domain": "cloud.google.com"
+      "domain": "cloud.google.com",
+      "aiSummary": {
+        "status": "ok",
+        "target": "organisation basée aux États‑Unis",
+        "compromise": "vol de données cloud et usurpation d’identités via accès Super Admin",
+        "method": "phishing avec liens redirigés, fatigue MFA, proxies résidentiels et usurpation d’employés",
+        "group": "COLD RELIC",
+        "summary": "COLD RELIC, groupe russe lié au FSB, a compromis le cloud d’une organisation américaine en utilisant des identifiants volés, un fatigue MFA et des proxies résidentiels. Le groupe a exploité les données récupérées (annuaire, e‑mails, documents) pour créer des prétextes et usurper l’identité d’employés afin de cibler d’autres entités. Il a ensuite procédé à une extraction massive de fichiers via Google Workspace Customer Takeout et à des partages externes. Ces campagnes illustrent l’abus d’identités cloud et le phishing ciblé.",
+        "articleTitle": "COLD RELIC: A Case Study in Impersonation and Compromise | Google Cloud Blog",
+        "articleUrl": "https://cloud.google.com/blog/topics/threat-intelligence/cold-relic-a-case-study-in-impersonation-and-compromise/",
+        "processedAt": "2026-12-13T19:52:51.866Z"
+      }
     }
   ]
 }
