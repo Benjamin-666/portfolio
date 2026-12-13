@@ -135,22 +135,22 @@ const KEYWORDS = [
 
 function normalize(value = "") {
   return String(value)
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
 }
 
 function stripHtml(value = "") {
   return String(value)
-    .replace(/<script[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style[\s\S]*?<\/style>/gi, " ")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&nbsp;/gi, " ")
-    .replace(/&amp;/gi, "&")
-    .replace(/&quot;/gi, '"')
-    .replace(/&#39;/gi, "'")
-    .replace(/\s+/g, " ")
-    .trim();
+      .replace(/<script[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style[\s\S]*?<\/style>/gi, " ")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&nbsp;/gi, " ")
+      .replace(/&amp;/gi, "&")
+      .replace(/&quot;/gi, '"')
+      .replace(/&#39;/gi, "'")
+      .replace(/\s+/g, " ")
+      .trim();
 }
 
 
@@ -160,91 +160,203 @@ function scoreArticle(article) {
   const description = normalize(article.description || "");
   const text = `${title} ${description}`;
 
-  // Il faut qu'un incident réel soit mentionné.
   const incidentTerms = [
     "data breach", "security breach", "cyberattack", "cyber attack",
     "hacked", "compromised", "intrusion", "unauthorized access",
     "data theft", "data exfiltration", "stolen data",
     "ransomware attack", "compromission", "piratage",
     "attaque informatique", "attaque cyber", "acces non autorise",
-    "donnees volees", "exfiltration"
+    "donnees volees", "exfiltration",
+    "security incident", "system breach", "network breach",
+    "data leak", "information leak", "data exposure",
+    "unauthorised access", "unauthorised disclosure",
+    "system intrusion", "network intrusion",
+    "fuite de donnees", "divulgation de donnees",
+    "violation de donnees", "systeme compromis",
+    "reseau compromis", "acces frauduleux"
   ];
 
-  // Le mécanisme doit être suffisamment concret et inhabituel.
-  const mechanismTerms = [
+  // Faiblesses concrètes et inattendues recherchées par cette veille.
+  const surprisingTerms = [
     "default password", "default credentials", "weak password",
-    "password reuse", "mot de passe par defaut", "mot de passe faible",
-    "forgotten account", "dormant account", "unused account",
-    "compte oublie", "compte inactif",
-    "exposed admin", "exposed administration", "exposed interface",
-    "exposed server", "publicly exposed", "interface exposee",
-    "serveur expose", "serveur de test", "test server",
-    "misconfiguration", "misconfigured", "mauvaise configuration",
-    "cloud misconfiguration", "bucket exposed", "database exposed",
-    "base de donnees exposee", "stockage expose",
-    "service desk impersonation",
-    "social engineering", "ingenierie sociale",
-    "identity verification", "verification d'identite",
-    "mfa fatigue", "mfa bypass", "bypass mfa",
-    "exposed vpn", "vpn exposed",
-    "excessive permissions", "overprivileged",
-    "droits excessifs", "permissions excessives",
-    "stolen credentials", "credentials stolen",
-    "identifiants voles", "identifiants exposes",
-    "human error", "human mistake", "erreur humaine",
+    "password reuse", "password123",
+    "mot de passe par defaut", "identifiants par defaut",
+    "mot de passe faible", "reutilisation de mot de passe",
 
-    // Compromission d'un prestataire ou d'un fournisseur
+    "forgotten account", "dormant account", "inactive account",
+    "unused account", "forgotten user account",
+    "compte oublie", "compte dormant", "compte inactif",
+    "compte utilisateur oublie",
+
+    "exposed admin interface", "exposed administration interface",
+    "exposed management interface", "exposed interface",
+    "publicly exposed interface", "exposed server",
+    "exposed test server", "forgotten test server", "test server",
+    "interface d'administration exposee",
+    "interface de gestion exposee", "interface exposee",
+    "serveur expose", "serveur de test expose",
+    "serveur de test oublie",
+
+    "misconfiguration", "misconfigured server",
+    "simple configuration error", "configuration mistake",
+    "cloud misconfiguration", "mauvaise configuration",
+    "erreur de configuration", "configuration incorrecte",
+
+    "exposed database", "database exposed", "exposed bucket",
+    "public bucket", "exposed storage",
+    "base de donnees exposee", "stockage expose",
+
+    "help desk impersonation", "helpdesk impersonation",
+    "service desk impersonation", "support impersonation",
+    "usurpation du support informatique",
+    "usurpation du service d'assistance",
+
+    "social engineering", "ingenierie sociale",
+    "identity verification failure", "failed identity verification",
+    "bypassed identity verification", "identity check bypass",
+    "verification d'identite defaillante",
+    "defaut de verification d'identite",
+    "contournement de la verification d'identite",
+
+    "mfa fatigue", "mfa bypass", "bypassed mfa",
+    "multi-factor authentication bypass",
+    "fatigue mfa", "contournement mfa",
+
+    "exposed vpn", "vpn exposed", "exposed remote access",
+    "vpn expose", "acces distant expose",
+
+    "excessive permissions", "overprivileged account",
+    "overly permissive access", "excessive privileges",
+    "droits excessifs", "permissions excessives",
+
+    "stolen credentials", "exposed credentials",
+    "credentials stolen", "identifiants voles",
+    "identifiants exposes",
+
+    "human error", "human mistake", "erreur humaine",
     "third-party compromise", "third party compromise",
     "compromised supplier", "supplier breach",
     "prestataire compromis", "sous-traitant compromis",
     "fournisseur compromis",
+    "hardcoded credentials",
+    "hard-coded credentials",
+    "hardcoded password",
+    "credentials embedded in code",
+    "embedded credentials",
+    "identifiants en dur",
+    "identifiants codes en dur",
+    "mot de passe code en dur",
 
-    // Indices génériques à associer à un incident précis
-    "third-party", "third party", "supplier", "contractor",
-    "prestataire", "sous-traitant", "fournisseur",
-    "help desk", "helpdesk", "service desk",
-    "remote access", "acces distant",
-    "aws", "google", "microsoft", "apple",
-    "edf", "enedis", "rte", "orange", "airbus",
-    "hopital", "hospital", "ministere", "collectivite",
-    "mairie", "prefecture", "operateur telecom",
-    "reseau electrique",
+    "publicly accessible database",
+    "publicly exposed service",
+    "internet-facing service",
+    "internet exposed service",
+    "publicly exposed interface",
+    "service accessible publiquement",
+    "service expose sur internet",
+    "interface accessible depuis internet",
+
+    "forgotten service account",
+    "orphaned service account",
+    "orphaned account",
+    "stale account",
+    "abandoned account",
+    "compte de service oublie",
+    "compte technique oublie",
+    "compte orphelin",
+    "compte abandonne",
+
+    "unsecured database",
+    "unprotected database",
+    "unsecured storage",
+    "open database",
+    "base de donnees non securisee",
+    "base de donnees sans protection",
+    "stockage non securise",
+
+    "weak authentication",
+    "insufficient authentication",
+    "authentication weakness",
+    "lack of authentication",
+    "missing authentication",
+    "authentification faible",
+    "authentification insuffisante",
+    "absence d'authentification",
+
+    "help desk social engineering",
+    "social engineering of help desk",
+    "support impersonation",
+    "helpdesk impersonation",
+    "ingenierie sociale aupres du support",
+    "usurpation du support informatique"
+  ];
+
+  // Formulations indiquant comment la faiblesse a permis l'accès
+  // ou a contribué directement à la compromission.
+  const causalTerms = [
+    "allowed attackers to", "enabled attackers to",
+    "gave attackers access", "provided access to",
+    "attackers gained access through",
+    "attackers accessed", "attackers were able to access",
+    "was used by attackers to", "was exploited by attackers",
+    "exploited to gain access", "used to gain access",
+    "gained entry through", "initial access via",
+    "compromised through", "resulted in unauthorized access",
+    "led to the compromise", "caused the breach",
+    "because of", "due to", "as a result of",
+    "made it possible to access",
+    "a permis aux attaquants", "a permis aux pirates",
+    "les attaquants ont pu acceder", "les pirates ont pu acceder",
+    "leur a permis d'acceder", "a donne acces",
+    "a conduit a la compromission",
+    "a provoque la fuite", "a cause la fuite",
+    "a ete exploite par", "exploite pour acceder",
+    "utilise pour acceder", "acces obtenu grace a",
+    "en raison de", "a la suite de",
+    "l'intrusion a ete rendue possible par",
+    "was caused by", "was due to", "originated from",
+    "stemmed from", "resulted from", "the result of",
+    "attackers exploited", "attackers abused",
+    "attackers took advantage of",
+    "the breach was enabled by",
+    "the intrusion was made possible by",
+    "the vulnerability allowed",
+    "the weakness allowed",
+    "a ete rendu possible par", "provenait de",
+    "decoulait de", "etait due a",
+    "les attaquants ont exploite",
+    "les pirates ont exploite",
+    "ont profite de", "a rendu possible l'intrusion",
+    "a rendu possible la compromission",
+    "a ete provoque par", "a ete cause par"
   ];
 
   const hasIncident = incidentTerms.some(term => text.includes(term));
-  const hasMechanism = mechanismTerms.some(term => text.includes(term));
-  const genericTerms = [
-    "third-party", "third party", "supplier", "contractor",
-    "prestataire", "sous-traitant", "fournisseur",
-    "help desk", "helpdesk", "service desk",
-    "remote access", "acces distant",
-    "aws", "google", "microsoft", "apple",
-    "edf", "enedis", "rte", "orange", "airbus",
-    "hopital", "hospital", "ministere", "collectivite",
-    "mairie", "prefecture", "operateur telecom",
-    "reseau electrique"
-  ];
+  if (!hasIncident) return 0;
 
-  const hasSpecificMechanism = mechanismTerms.some(term =>
-      !genericTerms.includes(term) && text.includes(term)
+  const mechanismPositions = surprisingTerms
+      .map(term => text.indexOf(term))
+      .filter(position => position !== -1);
+
+  if (mechanismPositions.length === 0) return 0;
+
+  const causalPositions = causalTerms
+      .map(term => text.indexOf(term))
+      .filter(position => position !== -1);
+
+  // Le terme causal doit être proche du mécanisme repéré dans le texte.
+  // Cela limite les articles où les deux notions sont simplement citées
+  // sans lien apparent l'une avec l'autre.
+  const hasCausalLink = mechanismPositions.some(mechanismPosition =>
+      causalPositions.some(causalPosition =>
+          Math.abs(mechanismPosition - causalPosition) <= 140
+      )
   );
 
-  const hasGenericTerm = genericTerms.some(term => {
-    if (/^[a-z0-9]{2,4}$/.test(term)) {
-      return new RegExp(`\\b${term}\\b`).test(text);
-    }
-    return text.includes(term);
-  });
-
-  if (!hasIncident || !hasMechanism) return 0;
-
-// Un terme générique doit être accompagné d'un mécanisme concret.
-  if (hasGenericTerm && !hasSpecificMechanism) return 0;
-
+  if (!hasCausalLink) return 0;
 
   let score = 25;
 
-  // Organisations de la liste prioritaire et grandes cibles françaises.
   const priorityTargets = [
     "national security agency", "central intelligence agency",
     "us department of defense", "pentagon", "us cyber command",
@@ -253,26 +365,20 @@ function scoreArticle(article) {
     "bundesnachrichtendienst", "federal office for information security",
     "unit 8200", "mossad", "federal security service",
     "ministry of state security", "australian signals directorate",
-
     "federal reserve", "european central bank", "bank of england",
     "banque de france", "swiss national bank",
     "bank for international settlements", "swift",
     "depository trust", "new york stock exchange", "nasdaq",
     "visanet", "mastercard",
-
     "google", "alphabet", "microsoft", "amazon web services",
     "apple", "cloudflare", "akamai",
     "palo alto networks", "crowdstrike", "ibm security", "palantir",
-
     "bahnhof", "pionen", "swiss fort knox", "switch supernap",
     "iron mountain", "lefdal mine datacenter", "icann", "cern",
-
     "international atomic energy agency",
     "national nuclear security administration",
     "commissariat a l'energie atomique", "nasa", "european space agency",
     "lockheed martin",
-
-    // Autres organisations françaises et infrastructures critiques
     "edf", "enedis", "rte", "orange", "airbus",
     "hopital", "hospital", "ministere", "collectivite",
     "mairie", "prefecture", "operateur telecom", "reseau electrique"
@@ -282,7 +388,6 @@ function scoreArticle(article) {
     score += 12;
   }
 
-  // Priorité géographique : France, puis Europe.
   const franceTerms = [
     "france", "francais", "francaise", "paris",
     "ministere francais", "hopital francais",
@@ -291,8 +396,8 @@ function scoreArticle(article) {
 
   const europeTerms = [
     "europe", "european", "europeen", "europeenne",
-    "européen", "européenne", "allemagne", "germany",
-    "royaume-uni", "united kingdom", "belgique", "belgium",
+    "allemagne", "germany", "royaume-uni",
+    "united kingdom", "belgique", "belgium",
     "suisse", "switzerland", "italie", "italy",
     "espagne", "spain", "pays-bas", "netherlands"
   ];
@@ -303,23 +408,8 @@ function scoreArticle(article) {
     score += 4;
   }
 
-  // Bonus si l'article explique explicitement la cause.
-  const explanationTerms = [
-    "root cause", "how attackers gained access",
-    "initial access", "attack vector", "post-mortem",
-    "cause de l'incident", "origine de l'attaque",
-    "comment les pirates", "point d'entree",
-    "a permis aux attaquants", "a permis aux pirates"
-  ];
-
-  if (explanationTerms.some(term => text.includes(normalize(term)))) {
-    score += 8;
-  }
-
   return score;
 }
-
-
 
 function monthKey(dateString) {
   const date = new Date(dateString);
@@ -373,9 +463,9 @@ async function readJson(path, fallback) {
 
 async function writeJson(path, value) {
   await writeFile(
-    new URL(path, DATA_DIR),
-    JSON.stringify(value, null, 2) + "\n",
-    "utf8"
+      new URL(path, DATA_DIR),
+      JSON.stringify(value, null, 2) + "\n",
+      "utf8"
   );
 }
 
@@ -456,12 +546,12 @@ const currentYear = now.getUTCFullYear();
 
 const recentCutoff = now.getTime() - 45 * 24 * 60 * 60 * 1000;
 const relevantFetched = uniqueArticles(
-  fetchedArticles.filter(article => {
-    const date = new Date(article.pubDate).getTime();
-    return article.link && Number.isFinite(date) &&
-      date <= now.getTime() && date >= recentCutoff &&
-      article.score >= MIN_SCORE;
-  })
+    fetchedArticles.filter(article => {
+      const date = new Date(article.pubDate).getTime();
+      return article.link && Number.isFinite(date) &&
+          date <= now.getTime() && date >= recentCutoff &&
+          article.score >= MIN_SCORE;
+    })
 );
 
 const previousLatestData = await readJson("latest.json", {
@@ -521,7 +611,7 @@ const combinedCandidates = uniqueArticles([
 // pour laisser une petite marge aux flux RSS et aux exécutions GitHub Actions.
 if (now.getUTCDate() >= 3) {
   const monthKeys = [...new Set(
-    combinedCandidates.map(article => monthKey(article.pubDate)).filter(Boolean)
+      combinedCandidates.map(article => monthKey(article.pubDate)).filter(Boolean)
   )];
 
   for (const key of monthKeys) {
@@ -594,8 +684,8 @@ for (const articles of Object.values(archivesData.months)) {
 for (const [key, article] of articlesToSummarize) {
   // Un article déjà traité ne sera pas envoyé une seconde fois.
   if (
-    summariesData[key] &&
-    summariesData[key].status !== "inaccessible"
+      summariesData[key] &&
+      summariesData[key].status !== "inaccessible"
   ) {
     continue;
   }
