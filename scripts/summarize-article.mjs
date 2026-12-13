@@ -104,7 +104,13 @@ const blockedIPv6 = [
     ["2002::", 16],
     ["3fff::", 20]
 ];
-
+console.error(
+    "Diagnostic BlockList :",
+    "IP publique 8.8.8.8 =",
+    blockedAddresses.check("8.8.8.8", "ipv4"),
+    "| IP privée 172.20.0.1 =",
+    blockedAddresses.check("172.20.0.1", "ipv4")
+);
 for (const [address, prefix] of blockedIPv6) {
     blockedAddresses.addSubnet(address, prefix, "ipv6");
 }
