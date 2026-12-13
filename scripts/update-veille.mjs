@@ -31,7 +31,7 @@ const FEEDS = [
   // Sources techniques complémentaires, moins prioritaires
   { url: "https://unit42.paloaltonetworks.com/feed/", label: "Unit 42 - Palo Alto Networks" },
   { url: "https://cloudblog.withgoogle.com/topics/threat-intelligence/rss/", label: "Google Threat Intelligence" },
-  { url: "https://blog.talosintelligence.com/rss/", label: "Cisco Talos" }
+  { url: "https://blog.talosintelligence.com/rss/", label: "Cisco Talos" },
   { url: "https://thedfirreport.com/feed/", label: "The DFIR Report" },
   { url: "https://www.huntress.com/blog/rss.xml", label: "Huntress" },
   { url: "https://www.volexity.com/feed/", label: "Volexity" },
