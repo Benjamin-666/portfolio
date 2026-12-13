@@ -593,7 +593,12 @@ for (const articles of Object.values(archivesData.months)) {
 
 for (const [key, article] of articlesToSummarize) {
   // Un article déjà traité ne sera pas envoyé une seconde fois.
-  if (summariesData[key]) continue;
+  if (
+    summariesData[key] &&
+    summariesData[key].status !== "inaccessible"
+  ) {
+    continue;
+  }
 
   try {
     console.log(`Génération du résumé : ${article.title}`);
