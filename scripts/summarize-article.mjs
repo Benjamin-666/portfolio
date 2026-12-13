@@ -165,6 +165,14 @@ async function validateArticleUrl(value) {
     // retournées est privée ou réservée.
     for (const entry of addresses) {
         if (isBlockedAddress(entry.address, entry.family)) {
+            console.error(
+                "Adresse DNS bloquée :",
+                entry.address,
+                "Famille :",
+                 entry.family,
+                "Hôte :",
+                hostname
+            );
             throw new Error(
                 "Adresse IP privée ou réservée interdite."
             );
