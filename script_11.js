@@ -91,7 +91,7 @@ function createArticleCard(article) {
     if (summaryText) {
         const summaryCard = createElement("aside", "ai-summary-card");
 
-        const summaryHeading = createElement("h4", "", "Résumé IA");
+        const summaryHeading = createElement("h4", "", "Résumé & pistes de lecture");
         const summaryParagraph = createElement("p", "", summaryText);
 
         summaryCard.append(summaryHeading, summaryParagraph);
