@@ -12,8 +12,6 @@ if (!API_KEY) {
   throw new Error("Le secret GitHub RSS2JSON_API_KEY est absent.");
 }
 
-
-
 const FEEDS = [
   { url: "https://www.cert.ssi.gouv.fr/feed/", label: "CERT-FR" },
   { url: "https://www.cert.ssi.gouv.fr/alerte/feed/", label: "CERT-FR - Alertes" },
@@ -40,104 +38,11 @@ const FEEDS = [
   { url: "https://cert.cyber.gouv.fr/feed/scada/", label: "CERT-FR - SCADA" }
 ];
 
-
-
 const MAX_RECENT = 8;
 const MAX_ARCHIVE_PER_MONTH = 5;
 const RETENTION_MONTHS = 12;
 const MIN_SCORE = 25;
 const DATA_DIR = new URL("../data/", import.meta.url);
-
-/*
-const KEYWORDS = [
-  // Intrusions et compromissions confirmées
-  ["cyberattack", 6], ["cyber attack", 6],
-  ["cyber intrusion", 7], ["data breach", 6], ["security breach", 6],
-  ["network breach", 7], ["system compromise", 7],
-  ["compromised", 5], ["intrusion", 6], ["compromission", 7],
-  ["piratage", 5], ["attaque informatique", 6],
-  ["attaque cyber", 6], ["rançongiciel", 6], ["ransomware", 5],
-  ["extortion", 4], ["exfiltration", 5], ["data theft", 5],
-  ["stolen data", 4], ["unauthorized access", 6],
-  ["initial access", 5], ["lateral movement", 5],
-
-  // Infrastructures critiques
-  ["critical infrastructure", 9],
-  ["infrastructure critique", 10], ["infrastructures critiques", 10],
-  ["power grid", 9], ["electric grid", 9], ["electricity", 5],
-  ["électricité", 6], ["réseau électrique", 9],
-  ["water treatment", 9], ["water supply", 8],
-  ["traitement de l'eau", 9], ["distribution d'eau", 8],
-  ["hospital", 7], ["healthcare", 7], ["hôpital", 7],
-  ["système de santé", 7], ["health system", 7],
-  ["telecommunications", 7], ["telecom", 6],
-  ["transportation", 6], ["railway", 7], ["airport", 6],
-  ["pipeline", 8], ["oil and gas", 8], ["nuclear", 8],
-  ["industrial control system", 10],
-  ["scada", 9], ["operational technology", 9], ["ot network", 8],
-  ["manufacturing plant", 7], ["usine", 5], ["industrie", 4],
-
-  // Administrations et services publics
-  ["government", 7], ["government agency", 8],
-  ["ministry", 7], ["municipality", 6],
-  ["administration", 6], ["public sector", 7],
-  ["local government", 7], ["federal agency", 8],
-  ["collectivité", 6], ["ministère", 7],
-  ["service public", 7], ["agence gouvernementale", 8],
-
-  // Entreprises spécialisées en cybersécurité
-  ["cybersecurity company", 6], ["security vendor", 6],
-  ["security provider", 5], ["managed security", 5],
-  ["security firm", 5], ["éditeur de sécurité", 6],
-  ["entreprise de cybersécurité", 6],
-
-  // Grandes plateformes et fournisseurs cloud
-  ["cloud provider", 5], ["cloud infrastructure", 5],
-  ["cloud service", 4], ["hyperscaler", 5],
-  ["microsoft", 3], ["google", 3],
-  ["amazon web services", 3], ["apple", 3],
-  ["social platform", 4], ["online platform", 3],
-  ["plateforme numérique", 4], ["fournisseur cloud", 5],
-
-  // Erreurs humaines et failles inattendues
-  ["human error", 7], ["social engineering", 7],
-  ["phishing", 5], ["help desk", 7], ["helpdesk", 7],
-  ["identity verification", 7], ["credential theft", 7],
-  ["stolen credentials", 7], ["exposed credentials", 7],
-  ["misconfiguration", 8], ["misconfigured", 7],
-  ["configuration error", 7], ["mauvaise configuration", 8],
-  ["erreur humaine", 7], ["identifiants exposés", 7],
-  ["compte oublié", 6], ["forgotten account", 6],
-  ["excessive permissions", 6], ["privilege abuse", 6],
-  ["exposed database", 7], ["exposed server", 6],
-  ["forgotten server", 6], ["forgotten asset", 6],
-  ["attack surface", 5], ["exposed interface", 6],
-  ["supply chain attack", 7], ["third-party compromise", 7],
-  ["trusted relationship", 5], ["remote access", 4],
-
-  // Architecture et mécanismes de sécurité
-  ["network segmentation", 6], ["segmentation réseau", 6],
-  ["identity and access management", 5],
-  ["privilege escalation", 5], ["authentication bypass", 6],
-  ["multi-factor authentication", 4], ["mfa bypass", 7],
-  ["zero trust", 4], ["security architecture", 4],
-  ["single point of failure", 5], ["legacy system", 4],
-  ["système obsolète", 5], ["système industriel", 6],
-
-  // Analyses techniques et retours d'expérience
-  ["root cause", 5], ["post-mortem", 5],
-  ["incident response", 4], ["forensic investigation", 5],
-  ["attack timeline", 5], ["technical analysis", 3],
-  ["rapport d'incident", 5], ["analyse technique", 4],
-  ["retour d'expérience", 4], ["enquête", 3],
-
-  // Vulnérabilités : intéressantes surtout lorsqu'elles sont exploitées
-  ["actively exploited", 5], ["exploited in the wild", 6],
-  ["exploitation confirmed", 6], ["zero-day exploited", 7],
-  ["vulnerability exploited", 6], ["faille exploitée", 6],
-  ["vulnérabilité exploitée", 6], ["cve-", 0]
-];
-*/
 
 function normalize(value = "") {
   return String(value)
@@ -158,8 +63,6 @@ function stripHtml(value = "") {
       .replace(/\s+/g, " ")
       .trim();
 }
-
-
 
 function scoreArticle(article) {
   const title = normalize(article.title || "");
@@ -244,6 +147,7 @@ function scoreArticle(article) {
     "compromised supplier", "supplier breach",
     "prestataire compromis", "sous-traitant compromis",
     "fournisseur compromis",
+
     "hardcoded credentials",
     "hard-coded credentials",
     "hardcoded password",
@@ -294,7 +198,44 @@ function scoreArticle(article) {
     "support impersonation",
     "helpdesk impersonation",
     "ingenierie sociale aupres du support",
-    "usurpation du support informatique"
+    "usurpation du support informatique",
+
+    // Absence ou désactivation de l'authentification multifacteur
+    "no mfa", "without mfa", "lack of mfa", "missing mfa",
+    "mfa not enabled", "mfa disabled",
+    "multi-factor authentication not enabled",
+    "multifactor authentication disabled",
+    "absence of mfa", "absence of multi-factor authentication",
+    "without multi-factor authentication",
+    "no multi-factor authentication",
+    "absence de mfa", "sans authentification multifacteur",
+    "authentification multifacteur desactivee",
+
+    // Environnements de test ou de préproduction insuffisamment protégés
+    "preproduction environment", "pre-production environment",
+    "preproduction server", "pre-production server",
+    "staging environment", "test environment",
+    "development environment",
+    "production data in test environment",
+    "production data in a test environment",
+    "production data exposed in test",
+    "test environment contained production data",
+    "unmasked production data", "unmasked customer data",
+    "real customer data in test environment",
+    "environnement de preproduction",
+    "environnement de pre-production",
+    "environnement de test", "environnement de developpement",
+    "donnees de production dans un environnement de test",
+    "donnees reelles dans un environnement de test",
+    "donnees de production non masquees",
+
+    // Règles de sécurité ou de filtrage absentes
+    "missing firewall rule", "disabled firewall rule",
+    "missing waf rule", "disabled waf",
+    "waf misconfiguration", "firewall misconfiguration",
+    "missing web application firewall rule",
+    "regle de pare-feu manquante",
+    "regle waf manquante", "pare-feu mal configure"
   ];
 
   // Formulations indiquant comment la faiblesse a permis l'accès
@@ -346,22 +287,18 @@ function scoreArticle(article) {
 
   if (mechanismPositions.length === 0) return 0;
 
-  const causalPositions = causalTerms
-      .map(term => text.indexOf(term))
-      .filter(position => position !== -1);
+  // Le lien causal améliore le score, mais n'est plus obligatoire.
+  // Les flux RSS ne placent pas toujours l'explication de la cause
+  // à proximité du mécanisme dans leur titre ou leur extrait.
+  const hasCausalLink = causalTerms.some(term => text.includes(term));
 
-  // Le terme causal doit être proche du mécanisme repéré dans le texte.
-  // Cela limite les articles où les deux notions sont simplement citées
-  // sans lien apparent l'une avec l'autre.
-  const hasCausalLink = mechanismPositions.some(mechanismPosition =>
-      causalPositions.some(causalPosition =>
-          Math.abs(mechanismPosition - causalPosition) <= 140
-      )
-  );
-
-  if (!hasCausalLink) return 0;
-
+  // Incident identifié + faiblesse concrète = seuil de base de sélection.
   let score = 25;
+
+  // Bonus si le lien entre la faiblesse et la compromission est explicite.
+  if (hasCausalLink) {
+    score += 5;
+  }
 
   const priorityTargets = [
     "national security agency", "central intelligence agency",
@@ -499,7 +436,11 @@ async function fetchFeed(feed) {
     const article = {
       title: stripHtml(item.title || "Article sans titre"),
       link,
-      description: stripHtml(item.description || item.content || "").slice(0, 500),
+      description: stripHtml([
+        item.description || "",
+        item.content || "",
+        item.contentSnippet || ""
+      ].filter(Boolean).join(" ")).slice(0, 5000),
       pubDate,
       source: feed.label || domain,
       domain
@@ -551,14 +492,37 @@ const currentMonthNumber = now.getUTCMonth() + 1;
 const currentYear = now.getUTCFullYear();
 
 const recentCutoff = now.getTime() - 45 * 24 * 60 * 60 * 1000;
-const relevantFetched = uniqueArticles(
-    fetchedArticles.filter(article => {
-      const date = new Date(article.pubDate).getTime();
-      return article.link && Number.isFinite(date) &&
-          date <= now.getTime() && date >= recentCutoff &&
-          article.score >= MIN_SCORE;
-    })
+
+// Compteurs de diagnostic : ils permettent d'identifier dans les logs
+// l'étape qui élimine les articles, sans modifier les règles de publication.
+const datedFetchedArticles = fetchedArticles.filter(article => {
+  const date = new Date(article.pubDate).getTime();
+  return article.link && Number.isFinite(date) && date <= now.getTime();
+});
+
+const recentDatedArticles = datedFetchedArticles.filter(article => {
+  const date = new Date(article.pubDate).getTime();
+  return date >= recentCutoff;
+});
+
+const recentIncidentArticles = recentDatedArticles.filter(
+    article => article.score > 0
 );
+
+const relevantFetched = uniqueArticles(
+    recentDatedArticles.filter(article => article.score >= MIN_SCORE)
+);
+
+console.log("----- Diagnostic du filtrage RSS -----");
+console.log(`Articles récupérés : ${fetchedArticles.length}`);
+console.log(`Articles avec lien et date valide : ${datedFetchedArticles.length}`);
+console.log(`Articles dans les 45 derniers jours : ${recentDatedArticles.length}`);
+console.log(`Articles avec incident + faiblesse concrète : ${recentIncidentArticles.length}`);
+console.log(`Articles retenus avant dédoublonnage : ${
+    recentDatedArticles.filter(article => article.score >= MIN_SCORE).length
+}`);
+console.log(`Articles récents retenus après dédoublonnage : ${relevantFetched.length}`);
+console.log("---------------------------------------");
 
 const previousLatestData = await readJson("latest.json", {
   articles: []
@@ -625,7 +589,6 @@ if (now.getUTCDate() >= 3) {
 
     if (distance < 1 || distance > RETENTION_MONTHS) continue;
 
-
     const existingArchivedArticles = (
         archivesData.months[key] || []
     ).map(article => ({
@@ -645,7 +608,6 @@ if (now.getUTCDate() >= 3) {
     const selected = sortByImportance(uniqueArticles(monthArticles))
         .slice(0, MAX_ARCHIVE_PER_MONTH)
         .map(({ score, ...article }) => article);
-
 
     if (selected.length > 0) {
       archivesData.months[key] = selected;
@@ -733,7 +695,6 @@ for (const [key, article] of articlesToSummarize) {
 
 // Sauvegarde permanente des résultats.
 await writeJson("summaries.json", summariesData);
-
 
 // Réassocie les résumés existants aux articles récents.
 const latestWithSummaries = latest.map(attachStoredSummary);
