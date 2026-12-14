@@ -4,6 +4,7 @@
 
 const LATEST_URL = "data/latest.json";
 const ARCHIVES_URL = "data/archives.json";
+const description = createElement("p", "", article.description || "");
 
 function createElement(tag, className, text) {
     const element = document.createElement(tag);
@@ -34,7 +35,12 @@ function createArticleCard(article) {
     link.textContent = article.title || "Article sans titre";
     heading.appendChild(link);
 
-    const description = createElement("p", "", article.description || "");
+    const fullDescription = article.description || "";
+    const shortDescription = fullDescription.length > MAX_DESCRIPTION_LENGTH
+        ? fullDescription.slice(0, MAX_DESCRIPTION_LENGTH).trimEnd() + "…"
+        : fullDescription;
+
+    const description = createElement("p", "", shortDescription);
     const meta = createElement(
         "small",
         "",
