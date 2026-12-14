@@ -1653,3 +1653,125 @@ hr {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* ==================================================
+   AJOUTS : DETAILS DES PROJETS
+   Bouton éditorial et panneau dépliable
+================================================== */
+
+#projet .details-projet {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin-top: 5px;
+}
+
+/* Lien d'ouverture : style distinct des boutons classiques */
+#projet .btn-details-projet {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 10px 5px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--texte);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    list-style: none;
+    transition: color var(--transition);
+}
+
+#projet .btn-details-projet::-webkit-details-marker {
+    display: none;
+}
+
+#projet .btn-details-projet::marker {
+    content: "";
+}
+
+#projet .btn-details-projet:focus-visible {
+    outline: 2px solid var(--bleu-fonce);
+    outline-offset: 4px;
+}
+
+/* Soulignement corail animé */
+#projet .btn-details-projet > span:first-child {
+    position: relative;
+}
+
+#projet .btn-details-projet > span:first-child::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 100%;
+    height: 2px;
+    background: var(--rouge);
+    transform: scaleX(1);
+    transform-origin: left;
+    transition: transform var(--transition);
+}
+
+#projet .btn-details-projet:hover {
+    color: var(--bleu-fonce);
+}
+
+#projet .btn-details-projet:hover > span:first-child::after {
+    transform: scaleX(0.65);
+}
+
+/* Petite flèche */
+#projet .fleche-details {
+    width: 7px;
+    height: 7px;
+    margin-top: -4px;
+    border-top: 2px solid var(--rouge);
+    border-right: 2px solid var(--rouge);
+    transform: rotate(45deg);
+    transition: transform var(--transition);
+}
+
+#projet .details-projet[open] .fleche-details {
+    margin-top: 4px;
+    transform: rotate(135deg);
+}
+
+/* Zone de détails : pleine largeur sous les deux colonnes */
+#projet .contenu-details {
+    width: 100%;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid var(--bordure);
+    text-align: left;
+}
+
+#projet .contenu-details h5 {
+    margin: 15px 0 8px;
+    color: var(--bleu-fonce);
+}
+
+#projet .contenu-details p {
+    min-height: 0;
+    margin: 8px 0;
+    padding: 8px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+#projet .contenu-details a {
+    color: var(--bleu-fonce);
+    font-weight: 600;
+}
+
+#projet .contenu-details a:hover {
+    color: var(--rouge);
+}
+
