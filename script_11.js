@@ -13,11 +13,46 @@ function createElement(tag, className, text) {
     return element;
 }
 
+function parseArticleDate(value) {
+    if (typeof value !== "string" || !value.trim()) return 0;
+
+    const normalized = value.trim();
+    const rssDate = normalized.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?$/);
+
+    if (rssDate) {
+        const [, year, month, day, hour, minute, second = "0"] = rssDate;
+        const date = new Date(
+            Number(year),
+            Number(month) - 1,
+            Number(day),
+            Number(hour),
+            Number(minute),
+            Number(second)
+        );
+
+        if (
+            date.getFullYear() !== Number(year) ||
+            date.getMonth() !== Number(month) - 1 ||
+            date.getDate() !== Number(day) ||
+            date.getHours() !== Number(hour) ||
+            date.getMinutes() !== Number(minute) ||
+            date.getSeconds() !== Number(second)
+        ) {
+            return 0;
+        }
+
+        return date.getTime();
+    }
+
+    const timestamp = Date.parse(normalized);
+    return Number.isNaN(timestamp) ? 0 : timestamp;
+}
+
 function formatDate(value) {
-    const date = new Date(value);
-    return Number.isNaN(date.getTime())
+    const timestamp = parseArticleDate(value);
+    return timestamp === 0
         ? "Date inconnue"
-        : date.toLocaleDateString("fr-FR");
+        : new Date(timestamp).toLocaleDateString("fr-FR");
 }
 
 
@@ -96,7 +131,7 @@ async function afficherVeille() {
         latestContainer.replaceChildren();
 
         const recentArticles = [...(latestData.articles || [])]
-            .sort((a, b) => new Date(b.pubDate).getTime() - new Date(a.pubDate).getTime());
+            .sort((a, b) => parseArticleDate(b.pubDate) - parseArticleDate(a.pubDate));
         if (recentArticles.length === 0) {
             latestContainer.textContent = "Aucun nouvel article pertinent pour le moment.";
         } else {
@@ -128,7 +163,7 @@ async function afficherVeille() {
             const list = createElement("div", "archive-articles");
 
             [...(articles || [])]
-                .sort((a, b) => new Date(b.pubDate).getTime() - new Date(a.pubDate).getTime())
+                .sort((a, b) => parseArticleDate(b.pubDate) - parseArticleDate(a.pubDate))
                 .forEach(article => {
                     list.appendChild(createArticleCard(article));
                 });
