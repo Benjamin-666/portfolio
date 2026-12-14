@@ -95,7 +95,8 @@ async function afficherVeille() {
 
         latestContainer.replaceChildren();
 
-        const recentArticles = latestData.articles || [];
+        const recentArticles = [...(latestData.articles || [])]
+            .sort((a, b) => new Date(b.pubDate).getTime() - new Date(a.pubDate).getTime());
         if (recentArticles.length === 0) {
             latestContainer.textContent = "Aucun nouvel article pertinent pour le moment.";
         } else {
@@ -126,9 +127,11 @@ async function afficherVeille() {
             const heading = createElement("h3", "", monthTitle);
             const list = createElement("div", "archive-articles");
 
-            (articles || []).forEach(article => {
-                list.appendChild(createArticleCard(article));
-            });
+            [...(articles || [])]
+                .sort((a, b) => new Date(b.pubDate).getTime() - new Date(a.pubDate).getTime())
+                .forEach(article => {
+                    list.appendChild(createArticleCard(article));
+                });
 
             section.append(heading, list);
             archivesContainer.appendChild(section);
