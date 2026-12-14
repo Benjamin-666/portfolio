@@ -36,5 +36,21 @@
     "articleTitle": "US Labor Department coordinating with states after cyberattacks on unemployment systems | The Record from Recorded Future News",
     "articleUrl": "https://therecord.media/dept-of-labor-coordinating-with-states-unemployment-incident",
     "processedAt": "2026-12-13T19:49:46.547Z"
+  },
+  "https://cyberscoop.com/house-homeland-security-hearing-ai-enabled-hacking-cisa-critical-infrastructure": {
+    "status": "insufficient",
+    "reason": "Les informations disponibles ne permettent pas un résumé fiable.",
+    "processedAt": "2026-12-14T06:55:15.028Z"
+  },
+  "https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain": {
+    "status": "ok",
+    "target": "Serveur du gouvernement vietnamien",
+    "compromise": "Compromissions limitées, avec exécution de code confirmée sur quelques hôtes (24 serveurs CyberPanel, 18 serveurs PHP‑CGI) et quelques réussites d’exploitation ciblée",
+    "method": "Outils automatisés assistés par IA (scripts d’exploitation, dictionnaires de mots‑de‑passe, balayage à grande échelle)",
+    "group": "UAT-10147",
+    "summary": "Cisco Talos a analysé des fichiers provenant d’un serveur UAT‑10147 exposé, révélant une campagne de balayage massive et des tentatives d’exploitation automatisées, dont quelques succès limités (exécution de code sur 24 serveurs CyberPanel et 18 serveurs PHP‑CGI). L’opération ciblait notamment un serveur du gouvernement vietnamien, en combinant reconnaissance, attaques par mots‑de‑passe et exploitation de vulnérabilités web, avec des outils assistés par IA. Le groupe identifié est UAT‑10147, qui utilise des scripts IA pour accélérer la découverte et le test de cibles. Malgré l’ampleur du scan, les compromissions confirmées restent rares.",
+    "articleTitle": "Countering AI with AI: Reconstructing UAT-10147’s observed operational attack chain",
+    "articleUrl": "https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/",
+    "processedAt": "2026-12-14T06:55:15.028Z"
   }
 }
