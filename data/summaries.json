@@ -52,5 +52,16 @@
     "articleTitle": "Countering AI with AI: Reconstructing UAT-10147’s observed operational attack chain",
     "articleUrl": "https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/",
     "processedAt": "2026-12-14T06:55:15.028Z"
+  },
+  "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt": {
+    "status": "ok",
+    "target": "serveurs du gouvernement américain; société financière à Singapour",
+    "compromise": "implantation de web‑shells, vol de données de cartes de paiement",
+    "method": "outil d'attaque IA automatisé (ARTEX) exploitant vulnérabilités, configurations faibles et credentials",
+    "group": "",
+    "summary": "Des plateformes d'attaque IA comme ARTEX automatisent la découverte et l'exploitation de vulnérabilités, permettant à des acteurs peu sophistiqués de compromettre des systèmes. Le FBI a signalé l'implantation de web‑shells sur 81 serveurs du gouvernement américain et le vol de données de cartes de paiement d’une société financière à Singapour. Ces outils enchaînent mis‑configurations, mots de passe exposés et failles comme CVE‑2026‑142748. Aucun groupe précis n’est identifié dans l’article.",
+    "articleTitle": "AI Attack Tools are Making Margin Calls on Tech Debt – Krebs on Security",
+    "articleUrl": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+    "processedAt": "2026-12-16T16:04:50.997Z"
   }
 }
