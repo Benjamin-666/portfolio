@@ -63,5 +63,16 @@
     "articleTitle": "AI Attack Tools are Making Margin Calls on Tech Debt – Krebs on Security",
     "articleUrl": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
     "processedAt": "2026-12-16T16:04:50.997Z"
+  },
+  "https://cyberscoop.com/russian-access-broker-artem-revenskii-100-months-prison-sector16-scada": {
+    "status": "ok",
+    "target": "installations pétrolières et gazières (systèmes SCADA) aux États‑Unis, Ukraine, Lettonie, France, Allemagne et autres pays",
+    "compromise": "Compromission des systèmes SCADA des infrastructures pétrolières et gazières",
+    "method": "Intrusion des systèmes SCADA via courtage d’accès et utilisation d’identifiants volés",
+    "group": "Sector16",
+    "summary": "Artem Revenskii, identifié comme « Digit », a agi comme courtier d’accès pour le groupe de hackers russe Sector16, facilitant des attaques contre les systèmes SCADA d’installations pétrolières et gazières aux États‑Unis et en Europe. Les attaques visaient à perturber les opérations, provoquer des fuites, incendies ou explosions et ont compromis plusieurs systèmes critiques. Revenskii a également participé à une fraude de réservation d’hôtels en utilisant des identifiants de cartes de crédit volés.",
+    "articleTitle": "Russian man gets 100 months in prison for role in oil and gas hacking conspiracy | CyberScoop",
+    "articleUrl": "https://cyberscoop.com/russian-access-broker-artem-revenskii-100-months-prison-sector16-scada/",
+    "processedAt": "2026-12-18T11:26:08.141Z"
   }
 }
