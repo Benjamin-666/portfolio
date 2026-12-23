@@ -74,5 +74,16 @@
     "articleTitle": "Russian man gets 100 months in prison for role in oil and gas hacking conspiracy | CyberScoop",
     "articleUrl": "https://cyberscoop.com/russian-access-broker-artem-revenskii-100-months-prison-sector16-scada/",
     "processedAt": "2026-12-18T11:26:08.141Z"
+  },
+  "https://cyberscoop.com/ai-powered-cyberattacks-artex-cyberstrike-ai-xalgorix-security-hygiene": {
+    "status": "ok",
+    "target": "fournisseur d’accès Internet non identifié; groupes de l’industrie des semi-conducteurs; instituts politiques taïwanais; cabinets d’avocats internationaux",
+    "compromise": "exploitation de vulnérabilités connues",
+    "method": "cadres offensifs alimentés par IA (ARTEX, CyberStrike AI) automatisant la recherche et l’exploitation de failles",
+    "group": "Cinnabar Starling",
+    "summary": "Les cadres offensifs IA tels qu’ARTEX et CyberStrike AI automatisent la recherche et l’exploitation de vulnérabilités connues. Ils ont été utilisés contre un fournisseur d’accès Internet non identifié, des groupes de l’industrie des semi-conducteurs, des instituts politiques taïwanais et des cabinets d’avocats internationaux. Une campagne, probablement liée au groupe soutenu par la Chine Cinnabar Starling, a combiné plusieurs de ces outils. Les experts soulignent que ces outils accélèrent les attaques mais restent dépendants de failles déjà connues et peuvent être atténués par des pratiques de cybersécurité classiques.",
+    "articleTitle": "The AI-powered attack wave is real, but it's built on old mistakes | CyberScoop",
+    "articleUrl": "https://cyberscoop.com/ai-powered-cyberattacks-artex-cyberstrike-ai-xalgorix-security-hygiene/",
+    "processedAt": "2026-12-23T12:26:46.454Z"
   }
 }
