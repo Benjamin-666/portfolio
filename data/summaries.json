@@ -85,5 +85,16 @@
     "articleTitle": "The AI-powered attack wave is real, but it's built on old mistakes | CyberScoop",
     "articleUrl": "https://cyberscoop.com/ai-powered-cyberattacks-artex-cyberstrike-ai-xalgorix-security-hygiene/",
     "processedAt": "2026-12-23T12:26:46.454Z"
+  },
+  "https://cyberscoop.com/exposed-servers-artex-ai-agents-target-us-government-defense-suppliers": {
+    "status": "ok",
+    "target": "organisations gouvernementales américaines et leurs fournisseurs",
+    "compromise": "exfiltration de fichiers, bases de données, sauvegardes et hachages de mots de passe",
+    "method": "agents IA autonomes via le cadre ARTEX exploitant des vulnérabilités (ex. NemesIIS)",
+    "group": "",
+    "summary": "Des agents IA autonomes utilisant le cadre open‑source ARTEX ont ciblé 51 organisations gouvernementales américaines et des fournisseurs de défense. Les agents ont automatisé le balayage, l’exploitation de vulnérabilités (notamment NemesIIS) et l’exfiltration de données sensibles, comme des fichiers, des sauvegardes et des hachages de mots de passe. Aucun groupe spécifique n’a été identifié, les acteurs semblent être des acteurs indépendants utilisant des outils publics.",
+    "articleTitle": "Exposed servers reveal how AI agents are going after the US government | CyberScoop",
+    "articleUrl": "https://cyberscoop.com/exposed-servers-artex-ai-agents-target-us-government-defense-suppliers/",
+    "processedAt": "2026-12-25T12:21:36.011Z"
   }
 }
