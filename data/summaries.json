@@ -96,5 +96,16 @@
     "articleTitle": "Exposed servers reveal how AI agents are going after the US government | CyberScoop",
     "articleUrl": "https://cyberscoop.com/exposed-servers-artex-ai-agents-target-us-government-defense-suppliers/",
     "processedAt": "2026-12-25T12:21:36.011Z"
+  },
+  "https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com": {
+    "status": "ok",
+    "target": "",
+    "compromise": "",
+    "method": "",
+    "group": "",
+    "summary": "KrebsOnSecurity célèbre ses 17 ans tout en rappelant les multiples cyberincidents de 2026, dont le botnet Kimwolf, les attaques du groupe TeamPCP, les fuites de données de CISA et d'IDScan.net, ainsi que les activités de ShinyHunters et de la plateforme de cryptomonnaie Cryptomus. L’article décrit la montée des menaces alimentées par l’IA, notamment les frameworks ARTEX, et l’augmentation record des correctifs de Microsoft. Les autorités ont arrêté plusieurs acteurs, dont le créateur de Kimwolf, des membres de TeamPCP et de ShinyHunters, et ont imposé des sanctions contre Cryptomus. Enfin, il souligne la prolifération des services de proxy résidentiels utilisés pour des attaques DDoS et le scraping d’IA.",
+    "articleTitle": "Happy 17th Birthday to KrebsOnSecurity.com – Krebs on Security",
+    "articleUrl": "https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/",
+    "processedAt": "2026-12-30T12:56:08.069Z"
   }
 }
