@@ -72,6 +72,15 @@
       "source": "KrebsOnSecurity",
       "domain": "krebsonsecurity.com",
       "score": 41
+    },
+    {
+      "title": "Zoho Customer Data Exfiltrated in Social Engineering Attack",
+      "link": "https://www.securityweek.com/zoho-customer-data-exfiltrated-in-social-engineering-attack/",
+      "description": "Hackers compromised two employee accounts and used them to copy customer information from Zoho’s systems. The post Zoho Customer Data Exfiltrated in Social Engineering Attack appeared first on SecurityWeek . Hackers compromised two employee accounts and used them to copy customer information from Zoho’s systems. The post Zoho Customer Data Exfiltrated in Social Engineering Attack appeared first on SecurityWeek .",
+      "pubDate": "2026-12-31 10:11:07",
+      "source": "SecurityWeek",
+      "domain": "securityweek.com",
+      "score": 25
     }
   ]
 }
