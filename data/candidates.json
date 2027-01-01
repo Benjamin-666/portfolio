@@ -81,6 +81,15 @@
       "source": "SecurityWeek",
       "domain": "securityweek.com",
       "score": 25
+    },
+    {
+      "title": "Zoho confirms data breach after hackers compromise employee accounts",
+      "link": "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/",
+      "description": "Zoho has disclosed a data breach after hackers compromised the work accounts of two employees through a social engineering attack. [...] Zoho has disclosed a data breach after hackers compromised the work accounts of two employees through a social engineering attack. [...]",
+      "pubDate": "2026-12-31 14:45:30",
+      "source": "BleepingComputer",
+      "domain": "bleepingcomputer.com",
+      "score": 25
     }
   ]
 }
