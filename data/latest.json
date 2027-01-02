@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T13:46:08.740Z",
+  "updatedAt": "2027-01-02T12:22:46.791Z",
   "articles": [
     {
       "title": "Russian man gets 100 months in prison for role in oil and gas hacking conspiracy",
@@ -37,25 +37,6 @@
         "articleTitle": "Happy 17th Birthday to KrebsOnSecurity.com – Krebs on Security",
         "articleUrl": "https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/",
         "processedAt": "2026-12-30T12:56:08.069Z"
-      }
-    },
-    {
-      "title": "COLD RELIC: A Case Study in Impersonation and Compromise",
-      "link": "https://cloud.google.com/blog/topics/threat-intelligence/cold-relic-a-case-study-in-impersonation-and-compromise/",
-      "description": "Written by: Josh Murchie, John Wolfram, Joseph Spero, Peter Ukhanov, Fernando Tomlinson, Jr., Wesley Shields Introduction Over the past year, Mandiant has responded to a series of linked intrusions demonstrating how Russian cyber espionage group COLD RELIC (formerly tracked as COLDRIVER and UNC4057; also known as Star Blizzard, Callisto, and Gossamer Bear) turns a single cloud compromise into a springboard for ongoing third party compromise and espionage. Most recently, Mandiant investigated a 2026 compromise at a US-based organization where COLD RELIC directly weaponized data, the corporate staff directory, and identities stolen during a late-2025 compromise, which Mandiant also investigated, at a separate US-based organization. COLD RELIC is a Russian state-sponsored threat group that the US Department of Justice (DOJ) has assessed operates within Russia's Federal Security Service (FSB). The group is known for implementing sophisticated phishing and malware campaigns with the aim to gain access to information of strategic or political relevance to the Russian government, as well as to leverage compromised access to target compromised individuals’ broader social and professional networks. Once COLD RELIC compromises a target, it uses stolen emails and data to establish authentic pretexts and impersonate contacts when reaching out to subsequent targets. While COLD RELIC has largely maintained a low profile, yielding minimal public reporting relative to other Russia-nexus threat actors, it has been highly successful at compromising high-value targets (including government officials, defense contractors, and non-governmental organizations (NGOs) across Europe and North America) while maintaining a consistent operational tempo. While Google Threat Intelligence Group (GTIG) has tracked and disrupted COLD RELIC phishing campaigns since 2015, recent Mandiant incident response investigations have uncovered critical new insights into the group’s social engineering and post-compromise tradecraft. We are sharing this end-to-end analysis—along with actionable detection and hardening guidance—to help organizations defend against COLD RELIC’s ongoing use of stolen pretexts, localized residential proxies, and cross-cloud identity abuse. As part of our efforts to thwart this threat actor, we issue Government-backed attack alerts when we detect COLD RELIC targeting Google accounts. COLD RELIC remains an active threat; GTIG has observed evidence of new phishing operations as recently as November 2026. Threat Detail Over more than a decade of tracking COLD RELIC alongside Mandiant incident response investigations, we have observed the group continually refine how it leverages data harvested from one intrusion to enable follow-on operations against downstream targets. In late 2025, COLD RELIC downloaded a large volume of data from a US-based organization, searching for names, email addresses, and email archives, likely to fulfill broader intelligence requirements. In 2026, Mandiant investigated a subsequent COLD RELIC intrusion at a second US-based organization where phishing URL parameters and impersonation pretexts indicated that COLD RELIC likely leveraged contact and relationship context from the first organization to target the second. One of the hallmarks of COLD RELIC phishing campaigns is the use of a compromised website as the initial link that will redirect the target to the actual phishing domain. This provides COLD RELIC with a layer of misdirection and hides their phishing domains, while also giving them a chance to fingerprint anyone visiting the link to determine if they should be redirected or not. A COLD RELIC phishing link usually contains a parameter on the end of it with a value that is set by the attacker and often indicates a relationship to a previous victim or what the lure is. For example, a URL might look like these (though this is not always the case): https://compromised.example.com/some_path/some_file.php?file=&lt;previous_victim_name&gt; https://compromised.example.com/some_path/some_file.php?ref=&lt;lure_name&gt; Figure 1: Sample URLs incorporating targeted individuals’ names or lure topics During Mandiant’s incident response investigation at the second US-based organization, responders identified that COLD RELIC initiated contact over an encrypted messaging app while impersonating an employee from the first victim organization. In parallel, GTIG correlated a COLD RELIC redirector URL from the intrusion that had been submitted to VirusTotal in June 2026, whose query parameter referenced the first victim organization. Case Study 1 - Stolen Credentials to Data Exfiltration During the late-2025 intrusion, GTIG observed COLD RELIC operators compromise the cloud productivity environment of a US-based organization. To gain initial access, COLD RELIC leveraged a residential proxy network in the US located in close geographical proximity to the victim. COLD RELIC authenticated using the stolen credentia",
-      "pubDate": "2026-11-17 14:00:00",
-      "source": "Google Threat Intelligence",
-      "domain": "cloud.google.com",
-      "aiSummary": {
-        "status": "ok",
-        "target": "organisation basée aux États‑Unis",
-        "compromise": "vol de données cloud et usurpation d’identités via accès Super Admin",
-        "method": "phishing avec liens redirigés, fatigue MFA, proxies résidentiels et usurpation d’employés",
-        "group": "COLD RELIC",
-        "summary": "COLD RELIC, groupe russe lié au FSB, a compromis le cloud d’une organisation américaine en utilisant des identifiants volés, un fatigue MFA et des proxies résidentiels. Le groupe a exploité les données récupérées (annuaire, e‑mails, documents) pour créer des prétextes et usurper l’identité d’employés afin de cibler d’autres entités. Il a ensuite procédé à une extraction massive de fichiers via Google Workspace Customer Takeout et à des partages externes. Ces campagnes illustrent l’abus d’identités cloud et le phishing ciblé.",
-        "articleTitle": "COLD RELIC: A Case Study in Impersonation and Compromise | Google Cloud Blog",
-        "articleUrl": "https://cloud.google.com/blog/topics/threat-intelligence/cold-relic-a-case-study-in-impersonation-and-compromise/",
-        "processedAt": "2026-12-13T19:52:51.866Z"
       }
     },
     {
@@ -140,6 +121,25 @@
         "articleTitle": "Countering AI with AI: Reconstructing UAT-10147’s observed operational attack chain",
         "articleUrl": "https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/",
         "processedAt": "2026-12-14T06:55:15.028Z"
+      }
+    },
+    {
+      "title": "Zoho confirms data breach after hackers compromise employee accounts",
+      "link": "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/",
+      "description": "Zoho has disclosed a data breach after hackers compromised the work accounts of two employees through a social engineering attack. [...] Zoho has disclosed a data breach after hackers compromised the work accounts of two employees through a social engineering attack. [...]",
+      "pubDate": "2026-12-31 14:45:30",
+      "source": "BleepingComputer",
+      "domain": "bleepingcomputer.com",
+      "aiSummary": {
+        "status": "ok",
+        "target": "Zoho",
+        "compromise": "Noms, titres, e‑mails, téléphones, informations d’entreprise, détails d'abonnement, factures, paiements et contrats ainsi que les enregistrements d'interactions client",
+        "method": "Ingénierie sociale (compromission de comptes employés)",
+        "group": "",
+        "summary": "Zoho a confirmé une violation de données après que des hackers ont compromis les comptes de deux employés via une attaque d'ingénierie sociale. Les attaquants ont accédé à un système interne contenant des enregistrements clients, exposant noms, titres, e‑mails, téléphones, informations d’entreprise, abonnements, factures et contrats. Zoho a indiqué que les données de connexion, mots de passe, tokens, cartes de paiement et comptes bancaires n'étaient pas compromis. L'entreprise a bloqué l'accès, révoqué les comptes et enquête.",
+        "articleTitle": "Zoho confirms data breach after hackers compromise employee accounts",
+        "articleUrl": "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/",
+        "processedAt": "2027-01-02T12:22:46.791Z"
       }
     }
   ]

@@ -107,5 +107,16 @@
     "articleTitle": "Happy 17th Birthday to KrebsOnSecurity.com – Krebs on Security",
     "articleUrl": "https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/",
     "processedAt": "2026-12-30T12:56:08.069Z"
+  },
+  "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts": {
+    "status": "ok",
+    "target": "Zoho",
+    "compromise": "Noms, titres, e‑mails, téléphones, informations d’entreprise, détails d'abonnement, factures, paiements et contrats ainsi que les enregistrements d'interactions client",
+    "method": "Ingénierie sociale (compromission de comptes employés)",
+    "group": "",
+    "summary": "Zoho a confirmé une violation de données après que des hackers ont compromis les comptes de deux employés via une attaque d'ingénierie sociale. Les attaquants ont accédé à un système interne contenant des enregistrements clients, exposant noms, titres, e‑mails, téléphones, informations d’entreprise, abonnements, factures et contrats. Zoho a indiqué que les données de connexion, mots de passe, tokens, cartes de paiement et comptes bancaires n'étaient pas compromis. L'entreprise a bloqué l'accès, révoqué les comptes et enquête.",
+    "articleTitle": "Zoho confirms data breach after hackers compromise employee accounts",
+    "articleUrl": "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/",
+    "processedAt": "2027-01-02T12:22:46.791Z"
   }
 }
